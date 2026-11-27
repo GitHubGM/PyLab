@@ -1,0 +1,62 @@
+[
+  {
+    "function": "kilometres",
+    "args": [
+      1250
+    ],
+    "expected": 1.25,
+    "name": "Convert distance / worked example",
+    "category": "Convert distance",
+    "weight": 1
+  },
+  {
+    "function": "kilometres",
+    "args": [
+      0
+    ],
+    "expected": 0,
+    "name": "Convert distance / boundary example",
+    "category": "Convert distance",
+    "weight": 1
+  },
+  {
+    "function": "fahrenheit",
+    "args": [
+      0
+    ],
+    "expected": 32,
+    "name": "Convert temperature / worked example",
+    "category": "Convert temperature",
+    "weight": 1
+  },
+  {
+    "function": "fahrenheit",
+    "args": [
+      100
+    ],
+    "expected": 212,
+    "name": "Convert temperature / boundary example",
+    "category": "Convert temperature",
+    "weight": 1
+  },
+  {
+    "function": "duration_label",
+    "args": [
+      90
+    ],
+    "expected": "1.50 min",
+    "name": "Print a duration label / worked example",
+    "category": "Print a duration label",
+    "weight": 1
+  },
+  {
+    "function": "duration_label",
+    "args": [
+      0
+    ],
+    "expected": "0.00 min",
+    "name": "Print a duration label / boundary example",
+    "category": "Print a duration label",
+    "weight": 1
+  }
+]

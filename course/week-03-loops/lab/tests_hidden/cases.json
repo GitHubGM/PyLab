@@ -1,0 +1,68 @@
+[
+  {
+    "function": "rounds",
+    "args": [
+      0,
+      "012"
+    ],
+    "expected": 1,
+    "name": "Rounds played / independent input",
+    "category": "Rounds played",
+    "weight": 1
+  },
+  {
+    "function": "rounds",
+    "args": [
+      9,
+      "123"
+    ],
+    "expected": 3,
+    "name": "Rounds played / edge condition",
+    "category": "Rounds played",
+    "weight": 1
+  },
+  {
+    "function": "closest",
+    "args": [
+      0,
+      "90"
+    ],
+    "expected": 0,
+    "name": "Best distance / independent input",
+    "category": "Best distance",
+    "weight": 1
+  },
+  {
+    "function": "closest",
+    "args": [
+      8,
+      "99"
+    ],
+    "expected": 1,
+    "name": "Best distance / edge condition",
+    "category": "Best distance",
+    "weight": 1
+  },
+  {
+    "function": "game_score",
+    "args": [
+      2,
+      "222"
+    ],
+    "expected": 10,
+    "name": "Game score / independent input",
+    "category": "Game score",
+    "weight": 1
+  },
+  {
+    "function": "game_score",
+    "args": [
+      1,
+      "000000000001"
+    ],
+    "expected": 0,
+    "name": "Game score / edge condition",
+    "category": "Game score",
+    "weight": 1
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "title": "Modules, packages and isolated environments",
+  "objectives": [
+    "Describe how an import makes a module available",
+    "Separate a distribution name from an import name",
+    "Select and export a pinned requirement",
+    "Construct deterministic text with a Rich console",
+    "Separate report data from terminal presentation"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [
+    "rich==13.9.4"
+  ],
+  "time_limit": 6
+}

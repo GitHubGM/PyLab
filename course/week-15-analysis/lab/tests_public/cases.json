@@ -1,0 +1,111 @@
+[
+  {
+    "function": "clean",
+    "args": [
+      [
+        [
+          " A ",
+          "2"
+        ],
+        [
+          "B",
+          "bad"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "A",
+        2
+      ]
+    ],
+    "name": "Clean observations / worked example",
+    "category": "Clean observations",
+    "weight": 1
+  },
+  {
+    "function": "clean",
+    "args": [
+      []
+    ],
+    "expected": [],
+    "name": "Clean observations / boundary example",
+    "category": "Clean observations",
+    "weight": 1
+  },
+  {
+    "function": "summary",
+    "args": [
+      [
+        [
+          "A",
+          2
+        ],
+        [
+          "A",
+          4
+        ]
+      ]
+    ],
+    "expected": {
+      "A": {
+        "count": 2,
+        "mean": 3
+      }
+    },
+    "name": "Site summary / worked example",
+    "category": "Site summary",
+    "weight": 1
+  },
+  {
+    "function": "summary",
+    "args": [
+      []
+    ],
+    "expected": {},
+    "name": "Site summary / boundary example",
+    "category": "Site summary",
+    "weight": 1
+  },
+  {
+    "function": "chart",
+    "args": [
+      [
+        [
+          "B",
+          8
+        ],
+        [
+          "A",
+          2
+        ]
+      ]
+    ],
+    "expected": {
+      "labels": [
+        "A",
+        "B"
+      ],
+      "heights": [
+        2,
+        8
+      ]
+    },
+    "name": "Chart data / worked example",
+    "category": "Chart data",
+    "weight": 1
+  },
+  {
+    "function": "chart",
+    "args": [
+      []
+    ],
+    "expected": {
+      "labels": [],
+      "heights": []
+    },
+    "name": "Chart data / boundary example",
+    "category": "Chart data",
+    "weight": 1
+  }
+]

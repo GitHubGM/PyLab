@@ -1,0 +1,90 @@
+[
+  {
+    "function": "subtotal",
+    "args": [
+      2.75,
+      4
+    ],
+    "expected": 11,
+    "name": "Basket subtotal / independent input",
+    "category": "Basket subtotal",
+    "weight": 0.25
+  },
+  {
+    "function": "subtotal",
+    "args": [
+      0,
+      12
+    ],
+    "expected": 0,
+    "name": "Basket subtotal / edge condition",
+    "category": "Basket subtotal",
+    "weight": 0.25
+  },
+  {
+    "function": "elapsed",
+    "args": [
+      2,
+      75
+    ],
+    "expected": 195,
+    "name": "Elapsed minutes / independent input",
+    "category": "Elapsed minutes",
+    "weight": 0.25
+  },
+  {
+    "function": "elapsed",
+    "args": [
+      0,
+      59
+    ],
+    "expected": 59,
+    "name": "Elapsed minutes / edge condition",
+    "category": "Elapsed minutes",
+    "weight": 0.25
+  },
+  {
+    "function": "share",
+    "args": [
+      10,
+      3
+    ],
+    "expected": 3.3333333333333335,
+    "name": "Share a bill / independent input",
+    "category": "Share a bill",
+    "weight": 0.25
+  },
+  {
+    "function": "share",
+    "args": [
+      18,
+      1
+    ],
+    "expected": 18,
+    "name": "Share a bill / edge condition",
+    "category": "Share a bill",
+    "weight": 0.25
+  },
+  {
+    "function": "reading",
+    "args": [
+      "T",
+      -1.25
+    ],
+    "expected": "T = -1.25",
+    "name": "Format a reading / independent input",
+    "category": "Format a reading",
+    "weight": 0.25
+  },
+  {
+    "function": "reading",
+    "args": [
+      "S 4",
+      2.375
+    ],
+    "expected": "S 4 = 2.38",
+    "name": "Format a reading / edge condition",
+    "category": "Format a reading",
+    "weight": 0.25
+  }
+]

@@ -1,0 +1,96 @@
+[
+  {
+    "function": "inventory",
+    "args": [
+      {
+        "x": 2
+      },
+      [
+        [
+          "x",
+          -3
+        ],
+        [
+          "x",
+          -2
+        ]
+      ]
+    ],
+    "expected": {
+      "x": 0
+    },
+    "name": "Apply movements / independent input",
+    "category": "Apply movements",
+    "weight": 1
+  },
+  {
+    "function": "inventory",
+    "args": [
+      {},
+      []
+    ],
+    "expected": {},
+    "name": "Apply movements / edge condition",
+    "category": "Apply movements",
+    "weight": 1
+  },
+  {
+    "function": "reorder",
+    "args": [
+      {
+        "z": 0,
+        "a": 1
+      },
+      2
+    ],
+    "expected": [
+      "a",
+      "z"
+    ],
+    "name": "Reorder list / independent input",
+    "category": "Reorder list",
+    "weight": 1
+  },
+  {
+    "function": "reorder",
+    "args": [
+      {
+        "x": 3
+      },
+      3
+    ],
+    "expected": [],
+    "name": "Reorder list / edge condition",
+    "category": "Reorder list",
+    "weight": 1
+  },
+  {
+    "function": "worth",
+    "args": [
+      {
+        "x": 2
+      },
+      {
+        "x": 1.5,
+        "z": 4
+      }
+    ],
+    "expected": 3,
+    "name": "Value on hand / independent input",
+    "category": "Value on hand",
+    "weight": 1
+  },
+  {
+    "function": "worth",
+    "args": [
+      {},
+      {
+        "a": 1
+      }
+    ],
+    "expected": 0,
+    "name": "Value on hand / edge condition",
+    "category": "Value on hand",
+    "weight": 1
+  }
+]

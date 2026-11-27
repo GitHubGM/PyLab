@@ -1,0 +1,128 @@
+[
+  {
+    "function": "events",
+    "args": [
+      {
+        "r": "reference"
+      },
+      [
+        [
+          "borrow",
+          "r"
+        ]
+      ]
+    ],
+    "expected": [
+      false
+    ],
+    "name": "Circulation events / independent input",
+    "category": "Circulation events",
+    "weight": 1
+  },
+  {
+    "function": "events",
+    "args": [
+      {
+        "a": "book"
+      },
+      [
+        [
+          "borrow",
+          "a"
+        ],
+        [
+          "return",
+          "a"
+        ]
+      ]
+    ],
+    "expected": [
+      true,
+      true
+    ],
+    "name": "Circulation events / edge condition",
+    "category": "Circulation events",
+    "weight": 1
+  },
+  {
+    "function": "available",
+    "args": [
+      {
+        "b": "book",
+        "a": "book"
+      },
+      [
+        [
+          "borrow",
+          "b"
+        ]
+      ]
+    ],
+    "expected": [
+      "a"
+    ],
+    "name": "Available books / independent input",
+    "category": "Available books",
+    "weight": 1
+  },
+  {
+    "function": "available",
+    "args": [
+      {
+        "b": "book"
+      },
+      [
+        [
+          "return",
+          "b"
+        ]
+      ]
+    ],
+    "expected": [
+      "b"
+    ],
+    "name": "Available books / edge condition",
+    "category": "Available books",
+    "weight": 1
+  },
+  {
+    "function": "outstanding",
+    "args": [
+      {
+        "a": "book"
+      },
+      [
+        [
+          "borrow",
+          "a"
+        ],
+        [
+          "return",
+          "a"
+        ]
+      ]
+    ],
+    "expected": 0,
+    "name": "Outstanding loans / independent input",
+    "category": "Outstanding loans",
+    "weight": 1
+  },
+  {
+    "function": "outstanding",
+    "args": [
+      {
+        "r": "reference"
+      },
+      [
+        [
+          "borrow",
+          "r"
+        ]
+      ]
+    ],
+    "expected": 0,
+    "name": "Outstanding loans / edge condition",
+    "category": "Outstanding loans",
+    "weight": 1
+  }
+]

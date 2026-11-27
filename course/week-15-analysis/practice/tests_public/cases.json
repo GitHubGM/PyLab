@@ -1,0 +1,116 @@
+[
+  {
+    "function": "scale",
+    "args": [
+      [
+        2,
+        -1
+      ],
+      3
+    ],
+    "expected": [
+      6,
+      -3
+    ],
+    "name": "Scale readings / worked example",
+    "category": "Scale readings",
+    "weight": 0.25
+  },
+  {
+    "function": "scale",
+    "args": [
+      [],
+      0
+    ],
+    "expected": [],
+    "name": "Scale readings / boundary example",
+    "category": "Scale readings",
+    "weight": 0.25
+  },
+  {
+    "function": "numeric",
+    "args": [
+      [
+        "2",
+        "bad",
+        0
+      ]
+    ],
+    "expected": [
+      2,
+      0
+    ],
+    "name": "Clean a column / worked example",
+    "category": "Clean a column",
+    "weight": 0.25
+  },
+  {
+    "function": "numeric",
+    "args": [
+      []
+    ],
+    "expected": [],
+    "name": "Clean a column / boundary example",
+    "category": "Clean a column",
+    "weight": 0.25
+  },
+  {
+    "function": "totals",
+    "args": [
+      [
+        [
+          "A",
+          2
+        ],
+        [
+          "A",
+          1
+        ]
+      ]
+    ],
+    "expected": {
+      "A": 3
+    },
+    "name": "Group totals / worked example",
+    "category": "Group totals",
+    "weight": 0.25
+  },
+  {
+    "function": "totals",
+    "args": [
+      []
+    ],
+    "expected": {},
+    "name": "Group totals / boundary example",
+    "category": "Group totals",
+    "weight": 0.25
+  },
+  {
+    "function": "spread",
+    "args": [
+      [
+        5,
+        1,
+        3
+      ]
+    ],
+    "expected": [
+      1,
+      3,
+      5
+    ],
+    "name": "Describe a distribution / worked example",
+    "category": "Describe a distribution",
+    "weight": 0.25
+  },
+  {
+    "function": "spread",
+    "args": [
+      []
+    ],
+    "expected": [],
+    "name": "Describe a distribution / boundary example",
+    "category": "Describe a distribution",
+    "weight": 0.25
+  }
+]

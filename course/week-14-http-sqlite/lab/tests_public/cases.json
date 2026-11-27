@@ -1,0 +1,110 @@
+[
+  {
+    "function": "readings",
+    "args": [
+      [
+        "a",
+        "a"
+      ],
+      {
+        "a": [
+          [
+            200,
+            0
+          ]
+        ]
+      }
+    ],
+    "expected": [
+      0,
+      0
+    ],
+    "name": "Replay reads / worked example",
+    "category": "Replay reads",
+    "weight": 1
+  },
+  {
+    "function": "readings",
+    "args": [
+      [],
+      {}
+    ],
+    "expected": [],
+    "name": "Replay reads / boundary example",
+    "category": "Replay reads",
+    "weight": 1
+  },
+  {
+    "function": "fetch_count",
+    "args": [
+      [
+        "a",
+        "a"
+      ],
+      {
+        "a": [
+          [
+            200,
+            3
+          ]
+        ]
+      }
+    ],
+    "expected": 1,
+    "name": "Measure fetches / worked example",
+    "category": "Measure fetches",
+    "weight": 1
+  },
+  {
+    "function": "fetch_count",
+    "args": [
+      [],
+      {}
+    ],
+    "expected": 0,
+    "name": "Measure fetches / boundary example",
+    "category": "Measure fetches",
+    "weight": 1
+  },
+  {
+    "function": "cached",
+    "args": [
+      [
+        "a",
+        "z"
+      ],
+      {
+        "a": [
+          [
+            200,
+            4
+          ]
+        ]
+      }
+    ],
+    "expected": {
+      "a": 4
+    },
+    "name": "Inspect cache / worked example",
+    "category": "Inspect cache",
+    "weight": 1
+  },
+  {
+    "function": "cached",
+    "args": [
+      [],
+      {
+        "x": [
+          [
+            200,
+            5
+          ]
+        ]
+      }
+    ],
+    "expected": {},
+    "name": "Inspect cache / boundary example",
+    "category": "Inspect cache",
+    "weight": 1
+  }
+]

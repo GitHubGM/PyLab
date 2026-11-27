@@ -1,0 +1,16 @@
+{
+  "title": "Setup, variables and everyday calculations",
+  "objectives": [
+    "Trace a sequence of assignments from top to bottom",
+    "Distinguish integers, floats and text in a calculation",
+    "Read a line of input and convert its type deliberately",
+    "Format a result while preserving the value used for arithmetic",
+    "Translate a measurement rule into an expression with explicit units"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

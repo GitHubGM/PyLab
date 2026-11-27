@@ -1,0 +1,84 @@
+[
+  {
+    "function": "sum_to",
+    "args": [
+      4
+    ],
+    "expected": 10,
+    "name": "Inclusive total / worked example",
+    "category": "Inclusive total",
+    "weight": 0.25
+  },
+  {
+    "function": "sum_to",
+    "args": [
+      0
+    ],
+    "expected": 0,
+    "name": "Inclusive total / boundary example",
+    "category": "Inclusive total",
+    "weight": 0.25
+  },
+  {
+    "function": "even_count",
+    "args": [
+      5
+    ],
+    "expected": 2,
+    "name": "Count even turns / worked example",
+    "category": "Count even turns",
+    "weight": 0.25
+  },
+  {
+    "function": "even_count",
+    "args": [
+      0
+    ],
+    "expected": 0,
+    "name": "Count even turns / boundary example",
+    "category": "Count even turns",
+    "weight": 0.25
+  },
+  {
+    "function": "reward",
+    "args": [
+      4
+    ],
+    "expected": 24,
+    "name": "Multiply rewards / worked example",
+    "category": "Multiply rewards",
+    "weight": 0.25
+  },
+  {
+    "function": "reward",
+    "args": [
+      0
+    ],
+    "expected": 1,
+    "name": "Multiply rewards / boundary example",
+    "category": "Multiply rewards",
+    "weight": 0.25
+  },
+  {
+    "function": "days",
+    "args": [
+      10,
+      3
+    ],
+    "expected": 4,
+    "name": "Reach a threshold / worked example",
+    "category": "Reach a threshold",
+    "weight": 0.25
+  },
+  {
+    "function": "days",
+    "args": [
+      0,
+      2
+    ],
+    "expected": 0,
+    "name": "Reach a threshold / boundary example",
+    "category": "Reach a threshold",
+    "weight": 0.25
+  }
+]

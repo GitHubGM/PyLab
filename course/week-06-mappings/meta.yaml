@@ -1,0 +1,16 @@
+{
+  "title": "Dictionaries, sets and grouped records",
+  "objectives": [
+    "Choose stable dictionary keys",
+    "Count occurrences without losing repetitions",
+    "Use sets to express membership and overlap",
+    "Group rows by a shared attribute",
+    "Apply inventory updates in their recorded order"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

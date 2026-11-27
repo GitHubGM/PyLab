@@ -1,0 +1,96 @@
+[
+  {
+    "function": "whole_boxes",
+    "args": [
+      8,
+      4
+    ],
+    "expected": 2,
+    "name": "Round a requirement / independent input",
+    "category": "Round a requirement",
+    "weight": 0.25
+  },
+  {
+    "function": "whole_boxes",
+    "args": [
+      1,
+      5
+    ],
+    "expected": 1,
+    "name": "Round a requirement / edge condition",
+    "category": "Round a requirement",
+    "weight": 0.25
+  },
+  {
+    "function": "requirement",
+    "args": [
+      "my-lib",
+      "2.1.0"
+    ],
+    "expected": "my-lib==2.1.0",
+    "name": "Describe a pin / independent input",
+    "category": "Describe a pin",
+    "weight": 0.25
+  },
+  {
+    "function": "requirement",
+    "args": [
+      "a",
+      "0.0"
+    ],
+    "expected": "a==0.0",
+    "name": "Describe a pin / edge condition",
+    "category": "Describe a pin",
+    "weight": 0.25
+  },
+  {
+    "function": "manifest",
+    "args": [
+      {
+        "rich": "13.9.4"
+      }
+    ],
+    "expected": "rich==13.9.4",
+    "name": "Build a manifest / independent input",
+    "category": "Build a manifest",
+    "weight": 0.25
+  },
+  {
+    "function": "manifest",
+    "args": [
+      {
+        "z": "0.0"
+      }
+    ],
+    "expected": "z==0.0",
+    "name": "Build a manifest / edge condition",
+    "category": "Build a manifest",
+    "weight": 0.25
+  },
+  {
+    "function": "rich_label",
+    "args": [
+      [
+        "[ok]"
+      ]
+    ],
+    "expected": "[ok]",
+    "name": "Join styled labels / independent input",
+    "category": "Join styled labels",
+    "weight": 0.25
+  },
+  {
+    "function": "rich_label",
+    "args": [
+      [
+        "a",
+        "",
+        "c"
+      ]
+    ],
+    "expected": "a  c",
+    "name": "Join styled labels / edge condition",
+    "category": "Join styled labels",
+    "weight": 0.25
+  }
+]

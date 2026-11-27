@@ -1,0 +1,18 @@
+{
+  "title": "HTTP clients, APIs and SQLite",
+  "objectives": [
+    "Distinguish a request from its response",
+    "Interpret success and missing-resource status codes",
+    "Parameterize SQLite queries with values",
+    "Cache only successful responses",
+    "Use a fake transport to verify lookup and retry behavior"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [
+    "requests==2.32.3"
+  ],
+  "time_limit": 12
+}

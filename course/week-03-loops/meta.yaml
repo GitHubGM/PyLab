@@ -1,0 +1,16 @@
+{
+  "title": "Loops and accumulated results",
+  "objectives": [
+    "Trace a counted loop with range",
+    "Choose an initial value for an accumulator",
+    "Separate a running count from a running total",
+    "Stop iteration at the first decisive event",
+    "Explain why a while loop will terminate"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

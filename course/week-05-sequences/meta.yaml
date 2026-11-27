@@ -1,0 +1,16 @@
+{
+  "title": "Lists, tuples and sequence processing",
+  "objectives": [
+    "Index and slice a sequence",
+    "Distinguish list mutation from creating a copy",
+    "Filter values while preserving input order",
+    "Compute a median for odd and even sizes",
+    "Choose an explicit result for missing observations"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

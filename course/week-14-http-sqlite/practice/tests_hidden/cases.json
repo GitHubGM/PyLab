@@ -1,0 +1,126 @@
+[
+  {
+    "function": "query_string",
+    "args": [
+      "A&B"
+    ],
+    "expected": "site=A%26B",
+    "name": "Build a query / independent input",
+    "category": "Build a query",
+    "weight": 0.25
+  },
+  {
+    "function": "query_string",
+    "args": [
+      "x/y"
+    ],
+    "expected": "site=x%2Fy",
+    "name": "Build a query / edge condition",
+    "category": "Build a query",
+    "weight": 0.25
+  },
+  {
+    "function": "payload",
+    "args": [
+      200,
+      0
+    ],
+    "expected": 0,
+    "name": "Interpret a response / independent input",
+    "category": "Interpret a response",
+    "weight": 0.25
+  },
+  {
+    "function": "payload",
+    "args": [
+      500,
+      "error"
+    ],
+    "expected": null,
+    "name": "Interpret a response / edge condition",
+    "category": "Interpret a response",
+    "weight": 0.25
+  },
+  {
+    "function": "at_least",
+    "args": [
+      [
+        [
+          "X",
+          0
+        ],
+        [
+          "X",
+          1
+        ]
+      ],
+      0
+    ],
+    "expected": [
+      "X",
+      "X"
+    ],
+    "name": "Select observations / independent input",
+    "category": "Select observations",
+    "weight": 0.25
+  },
+  {
+    "function": "at_least",
+    "args": [
+      [
+        [
+          "O'Neil",
+          2
+        ]
+      ],
+      3
+    ],
+    "expected": [],
+    "name": "Select observations / edge condition",
+    "category": "Select observations",
+    "weight": 0.25
+  },
+  {
+    "function": "station_totals",
+    "args": [
+      [
+        [
+          "B",
+          -2
+        ],
+        [
+          "B",
+          2
+        ]
+      ]
+    ],
+    "expected": {
+      "B": 0
+    },
+    "name": "Aggregate by station / independent input",
+    "category": "Aggregate by station",
+    "weight": 0.25
+  },
+  {
+    "function": "station_totals",
+    "args": [
+      [
+        [
+          "x",
+          1
+        ],
+        [
+          "y",
+          3
+        ]
+      ]
+    ],
+    "expected": {
+      "x": 1,
+      "y": 3
+    },
+    "name": "Aggregate by station / edge condition",
+    "category": "Aggregate by station",
+    "weight": 0.25
+  }
+]

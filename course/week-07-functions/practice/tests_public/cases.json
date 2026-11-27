@@ -1,0 +1,102 @@
+[
+  {
+    "function": "scaled",
+    "args": [
+      7
+    ],
+    "expected": 7,
+    "name": "Apply a rate / worked example",
+    "category": "Apply a rate",
+    "weight": 0.25
+  },
+  {
+    "function": "scaled",
+    "args": [
+      6,
+      0
+    ],
+    "expected": 0,
+    "name": "Apply a rate / boundary example",
+    "category": "Apply a rate",
+    "weight": 0.25
+  },
+  {
+    "function": "clamp",
+    "args": [
+      5,
+      0,
+      8
+    ],
+    "expected": 5,
+    "name": "Clamp an amount / worked example",
+    "category": "Clamp an amount",
+    "weight": 0.25
+  },
+  {
+    "function": "clamp",
+    "args": [
+      -1,
+      0,
+      8
+    ],
+    "expected": 0,
+    "name": "Clamp an amount / boundary example",
+    "category": "Clamp an amount",
+    "weight": 0.25
+  },
+  {
+    "function": "nested_sum",
+    "args": [
+      [
+        1,
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    "expected": 6,
+    "name": "Sum nested amounts / worked example",
+    "category": "Sum nested amounts",
+    "weight": 0.25
+  },
+  {
+    "function": "nested_sum",
+    "args": [
+      []
+    ],
+    "expected": 0,
+    "name": "Sum nested amounts / boundary example",
+    "category": "Sum nested amounts",
+    "weight": 0.25
+  },
+  {
+    "function": "add_entry",
+    "args": [
+      [
+        2
+      ],
+      4
+    ],
+    "expected": [
+      2,
+      4
+    ],
+    "name": "Accumulate without mutation / worked example",
+    "category": "Accumulate without mutation",
+    "weight": 0.25
+  },
+  {
+    "function": "add_entry",
+    "args": [
+      [],
+      0
+    ],
+    "expected": [
+      0
+    ],
+    "name": "Accumulate without mutation / boundary example",
+    "category": "Accumulate without mutation",
+    "weight": 0.25
+  }
+]

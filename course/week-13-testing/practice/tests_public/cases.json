@@ -1,0 +1,107 @@
+[
+  {
+    "function": "nonnegative",
+    "args": [
+      -3
+    ],
+    "expected": 0,
+    "name": "Repair a clamp / worked example",
+    "category": "Repair a clamp",
+    "weight": 0.25
+  },
+  {
+    "function": "nonnegative",
+    "args": [
+      0
+    ],
+    "expected": 0,
+    "name": "Repair a clamp / boundary example",
+    "category": "Repair a clamp",
+    "weight": 0.25
+  },
+  {
+    "function": "inside",
+    "args": [
+      2,
+      2,
+      4
+    ],
+    "expected": true,
+    "name": "Test an interval / worked example",
+    "category": "Test an interval",
+    "weight": 0.25
+  },
+  {
+    "function": "inside",
+    "args": [
+      4,
+      2,
+      4
+    ],
+    "expected": false,
+    "name": "Test an interval / boundary example",
+    "category": "Test an interval",
+    "weight": 0.25
+  },
+  {
+    "function": "first_difference",
+    "args": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "expected": 1,
+    "name": "Locate a mismatch / worked example",
+    "category": "Locate a mismatch",
+    "weight": 0.25
+  },
+  {
+    "function": "first_difference",
+    "args": [
+      [],
+      []
+    ],
+    "expected": null,
+    "name": "Locate a mismatch / boundary example",
+    "category": "Locate a mismatch",
+    "weight": 0.25
+  },
+  {
+    "function": "failures",
+    "args": [
+      [
+        [
+          "a",
+          1,
+          1
+        ],
+        [
+          "b",
+          2,
+          4
+        ]
+      ]
+    ],
+    "expected": [
+      "b"
+    ],
+    "name": "Summarize failed cases / worked example",
+    "category": "Summarize failed cases",
+    "weight": 0.25
+  },
+  {
+    "function": "failures",
+    "args": [
+      []
+    ],
+    "expected": [],
+    "name": "Summarize failed cases / boundary example",
+    "category": "Summarize failed cases",
+    "weight": 0.25
+  }
+]

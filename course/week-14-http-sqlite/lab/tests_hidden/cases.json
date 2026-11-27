@@ -1,0 +1,134 @@
+[
+  {
+    "function": "readings",
+    "args": [
+      [
+        "x",
+        "x"
+      ],
+      {
+        "x": [
+          [
+            500,
+            null
+          ],
+          [
+            200,
+            6
+          ]
+        ]
+      }
+    ],
+    "expected": [
+      null,
+      6
+    ],
+    "name": "Replay reads / independent input",
+    "category": "Replay reads",
+    "weight": 1
+  },
+  {
+    "function": "readings",
+    "args": [
+      [
+        "b"
+      ],
+      {}
+    ],
+    "expected": [
+      null
+    ],
+    "name": "Replay reads / edge condition",
+    "category": "Replay reads",
+    "weight": 1
+  },
+  {
+    "function": "fetch_count",
+    "args": [
+      [
+        "x",
+        "x"
+      ],
+      {}
+    ],
+    "expected": 2,
+    "name": "Measure fetches / independent input",
+    "category": "Measure fetches",
+    "weight": 1
+  },
+  {
+    "function": "fetch_count",
+    "args": [
+      [
+        "a",
+        "b",
+        "a"
+      ],
+      {
+        "a": [
+          [
+            200,
+            1
+          ]
+        ],
+        "b": [
+          [
+            200,
+            2
+          ]
+        ]
+      }
+    ],
+    "expected": 2,
+    "name": "Measure fetches / edge condition",
+    "category": "Measure fetches",
+    "weight": 1
+  },
+  {
+    "function": "cached",
+    "args": [
+      [
+        "x",
+        "x"
+      ],
+      {
+        "x": [
+          [
+            404,
+            null
+          ],
+          [
+            200,
+            0
+          ]
+        ]
+      }
+    ],
+    "expected": {
+      "x": 0
+    },
+    "name": "Inspect cache / independent input",
+    "category": "Inspect cache",
+    "weight": 1
+  },
+  {
+    "function": "cached",
+    "args": [
+      [
+        "a"
+      ],
+      {
+        "a": [
+          [
+            500,
+            4
+          ]
+        ]
+      }
+    ],
+    "expected": {},
+    "name": "Inspect cache / edge condition",
+    "category": "Inspect cache",
+    "weight": 1
+  }
+]

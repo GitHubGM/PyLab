@@ -1,0 +1,120 @@
+[
+  {
+    "function": "take",
+    "args": [
+      [
+        1,
+        2,
+        3
+      ],
+      2
+    ],
+    "expected": [
+      1,
+      2
+    ],
+    "name": "Consume a prefix / worked example",
+    "category": "Consume a prefix",
+    "weight": 0.25
+  },
+  {
+    "function": "take",
+    "args": [
+      [],
+      3
+    ],
+    "expected": [],
+    "name": "Consume a prefix / boundary example",
+    "category": "Consume a prefix",
+    "weight": 0.25
+  },
+  {
+    "function": "running",
+    "args": [
+      [
+        2,
+        -1,
+        3
+      ]
+    ],
+    "expected": [
+      2,
+      1,
+      4
+    ],
+    "name": "Generate cumulative sums / worked example",
+    "category": "Generate cumulative sums",
+    "weight": 0.25
+  },
+  {
+    "function": "running",
+    "args": [
+      []
+    ],
+    "expected": [],
+    "name": "Generate cumulative sums / boundary example",
+    "category": "Generate cumulative sums",
+    "weight": 0.25
+  },
+  {
+    "function": "shifted",
+    "args": [
+      [
+        2,
+        -3
+      ],
+      1
+    ],
+    "expected": [
+      5,
+      10
+    ],
+    "name": "Decorate an operation / worked example",
+    "category": "Decorate an operation",
+    "weight": 0.25
+  },
+  {
+    "function": "shifted",
+    "args": [
+      [],
+      4
+    ],
+    "expected": [],
+    "name": "Decorate an operation / boundary example",
+    "category": "Decorate an operation",
+    "weight": 0.25
+  },
+  {
+    "function": "neighbors",
+    "args": [
+      [
+        1,
+        3,
+        5
+      ]
+    ],
+    "expected": [
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "name": "Window pairs / worked example",
+    "category": "Window pairs",
+    "weight": 0.25
+  },
+  {
+    "function": "neighbors",
+    "args": [
+      []
+    ],
+    "expected": [],
+    "name": "Window pairs / boundary example",
+    "category": "Window pairs",
+    "weight": 0.25
+  }
+]

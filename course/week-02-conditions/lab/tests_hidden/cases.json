@@ -1,0 +1,64 @@
+[
+  {
+    "function": "usage",
+    "args": [
+      11
+    ],
+    "expected": 23,
+    "name": "Usage charge / independent input",
+    "category": "Usage charge",
+    "weight": 1
+  },
+  {
+    "function": "usage",
+    "args": [
+      0
+    ],
+    "expected": 0,
+    "name": "Usage charge / edge condition",
+    "category": "Usage charge",
+    "weight": 1
+  },
+  {
+    "function": "bill",
+    "args": [
+      12,
+      true
+    ],
+    "expected": 26,
+    "name": "Monthly bill / independent input",
+    "category": "Monthly bill",
+    "weight": 1
+  },
+  {
+    "function": "bill",
+    "args": [
+      0,
+      false
+    ],
+    "expected": 5,
+    "name": "Monthly bill / edge condition",
+    "category": "Monthly bill",
+    "weight": 1
+  },
+  {
+    "function": "band",
+    "args": [
+      11
+    ],
+    "expected": "high",
+    "name": "Statement category / independent input",
+    "category": "Statement category",
+    "weight": 1
+  },
+  {
+    "function": "band",
+    "args": [
+      1
+    ],
+    "expected": "standard",
+    "name": "Statement category / edge condition",
+    "category": "Statement category",
+    "weight": 1
+  }
+]

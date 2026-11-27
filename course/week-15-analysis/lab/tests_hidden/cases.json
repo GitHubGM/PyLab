@@ -1,0 +1,154 @@
+[
+  {
+    "function": "clean",
+    "args": [
+      [
+        [
+          "",
+          1
+        ],
+        [
+          "A",
+          "inf"
+        ],
+        [
+          " B ",
+          0
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "B",
+        0
+      ]
+    ],
+    "name": "Clean observations / independent input",
+    "category": "Clean observations",
+    "weight": 1
+  },
+  {
+    "function": "clean",
+    "args": [
+      [
+        [
+          null,
+          3
+        ],
+        [
+          "X",
+          -1
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "X",
+        -1
+      ]
+    ],
+    "name": "Clean observations / edge condition",
+    "category": "Clean observations",
+    "weight": 1
+  },
+  {
+    "function": "summary",
+    "args": [
+      [
+        [
+          "B",
+          "bad"
+        ],
+        [
+          "A",
+          0
+        ]
+      ]
+    ],
+    "expected": {
+      "A": {
+        "count": 1,
+        "mean": 0
+      }
+    },
+    "name": "Site summary / independent input",
+    "category": "Site summary",
+    "weight": 1
+  },
+  {
+    "function": "summary",
+    "args": [
+      [
+        [
+          " X ",
+          -1
+        ],
+        [
+          "X",
+          2
+        ]
+      ]
+    ],
+    "expected": {
+      "X": {
+        "count": 2,
+        "mean": 0.5
+      }
+    },
+    "name": "Site summary / edge condition",
+    "category": "Site summary",
+    "weight": 1
+  },
+  {
+    "function": "chart",
+    "args": [
+      [
+        [
+          "A",
+          2
+        ],
+        [
+          "A",
+          6
+        ]
+      ]
+    ],
+    "expected": {
+      "labels": [
+        "A"
+      ],
+      "heights": [
+        4
+      ]
+    },
+    "name": "Chart data / independent input",
+    "category": "Chart data",
+    "weight": 1
+  },
+  {
+    "function": "chart",
+    "args": [
+      [
+        [
+          "",
+          "9"
+        ],
+        [
+          "Z",
+          -2
+        ]
+      ]
+    ],
+    "expected": {
+      "labels": [
+        "Z"
+      ],
+      "heights": [
+        -2
+      ]
+    },
+    "name": "Chart data / edge condition",
+    "category": "Chart data",
+    "weight": 1
+  }
+]

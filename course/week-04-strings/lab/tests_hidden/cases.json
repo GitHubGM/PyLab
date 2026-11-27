@@ -1,0 +1,68 @@
+[
+  {
+    "function": "rotate",
+    "args": [
+      "ab",
+      -1
+    ],
+    "expected": "za",
+    "name": "Rotate text / independent input",
+    "category": "Rotate text",
+    "weight": 1
+  },
+  {
+    "function": "rotate",
+    "args": [
+      "x",
+      53
+    ],
+    "expected": "y",
+    "name": "Rotate text / edge condition",
+    "category": "Rotate text",
+    "weight": 1
+  },
+  {
+    "function": "decode",
+    "args": [
+      "za",
+      -1
+    ],
+    "expected": "ab",
+    "name": "Decode text / independent input",
+    "category": "Decode text",
+    "weight": 1
+  },
+  {
+    "function": "decode",
+    "args": [
+      "A z",
+      26
+    ],
+    "expected": "A z",
+    "name": "Decode text / edge condition",
+    "category": "Decode text",
+    "weight": 1
+  },
+  {
+    "function": "changed",
+    "args": [
+      "",
+      3
+    ],
+    "expected": 0,
+    "name": "Measure edits / independent input",
+    "category": "Measure edits",
+    "weight": 1
+  },
+  {
+    "function": "changed",
+    "args": [
+      "z",
+      -2
+    ],
+    "expected": 1,
+    "name": "Measure edits / edge condition",
+    "category": "Measure edits",
+    "weight": 1
+  }
+]

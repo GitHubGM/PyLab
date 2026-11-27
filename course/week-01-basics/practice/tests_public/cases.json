@@ -1,0 +1,90 @@
+[
+  {
+    "function": "subtotal",
+    "args": [
+      3,
+      4
+    ],
+    "expected": 12,
+    "name": "Basket subtotal / worked example",
+    "category": "Basket subtotal",
+    "weight": 0.25
+  },
+  {
+    "function": "subtotal",
+    "args": [
+      4.5,
+      0
+    ],
+    "expected": 0,
+    "name": "Basket subtotal / boundary example",
+    "category": "Basket subtotal",
+    "weight": 0.25
+  },
+  {
+    "function": "elapsed",
+    "args": [
+      1,
+      15
+    ],
+    "expected": 75,
+    "name": "Elapsed minutes / worked example",
+    "category": "Elapsed minutes",
+    "weight": 0.25
+  },
+  {
+    "function": "elapsed",
+    "args": [
+      0,
+      0
+    ],
+    "expected": 0,
+    "name": "Elapsed minutes / boundary example",
+    "category": "Elapsed minutes",
+    "weight": 0.25
+  },
+  {
+    "function": "share",
+    "args": [
+      15,
+      2
+    ],
+    "expected": 7.5,
+    "name": "Share a bill / worked example",
+    "category": "Share a bill",
+    "weight": 0.25
+  },
+  {
+    "function": "share",
+    "args": [
+      0,
+      3
+    ],
+    "expected": 0,
+    "name": "Share a bill / boundary example",
+    "category": "Share a bill",
+    "weight": 0.25
+  },
+  {
+    "function": "reading",
+    "args": [
+      "A",
+      3
+    ],
+    "expected": "A = 3.00",
+    "name": "Format a reading / worked example",
+    "category": "Format a reading",
+    "weight": 0.25
+  },
+  {
+    "function": "reading",
+    "args": [
+      "East",
+      0
+    ],
+    "expected": "East = 0.00",
+    "name": "Format a reading / boundary example",
+    "category": "Format a reading",
+    "weight": 0.25
+  }
+]

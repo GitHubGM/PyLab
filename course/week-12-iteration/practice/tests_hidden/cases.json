@@ -1,0 +1,120 @@
+[
+  {
+    "function": "take",
+    "args": [
+      [
+        0
+      ],
+      4
+    ],
+    "expected": [
+      0
+    ],
+    "name": "Consume a prefix / independent input",
+    "category": "Consume a prefix",
+    "weight": 0.25
+  },
+  {
+    "function": "take",
+    "args": [
+      [
+        1
+      ],
+      0
+    ],
+    "expected": [],
+    "name": "Consume a prefix / edge condition",
+    "category": "Consume a prefix",
+    "weight": 0.25
+  },
+  {
+    "function": "running",
+    "args": [
+      [
+        0,
+        0
+      ]
+    ],
+    "expected": [
+      0,
+      0
+    ],
+    "name": "Generate cumulative sums / independent input",
+    "category": "Generate cumulative sums",
+    "weight": 0.25
+  },
+  {
+    "function": "running",
+    "args": [
+      [
+        -2
+      ]
+    ],
+    "expected": [
+      -2
+    ],
+    "name": "Generate cumulative sums / edge condition",
+    "category": "Generate cumulative sums",
+    "weight": 0.25
+  },
+  {
+    "function": "shifted",
+    "args": [
+      [
+        0
+      ],
+      -1
+    ],
+    "expected": [
+      -1
+    ],
+    "name": "Decorate an operation / independent input",
+    "category": "Decorate an operation",
+    "weight": 0.25
+  },
+  {
+    "function": "shifted",
+    "args": [
+      [
+        3
+      ],
+      0
+    ],
+    "expected": [
+      9
+    ],
+    "name": "Decorate an operation / edge condition",
+    "category": "Decorate an operation",
+    "weight": 0.25
+  },
+  {
+    "function": "neighbors",
+    "args": [
+      [
+        7
+      ]
+    ],
+    "expected": [],
+    "name": "Window pairs / independent input",
+    "category": "Window pairs",
+    "weight": 0.25
+  },
+  {
+    "function": "neighbors",
+    "args": [
+      [
+        0,
+        0
+      ]
+    ],
+    "expected": [
+      [
+        0,
+        0
+      ]
+    ],
+    "name": "Window pairs / edge condition",
+    "category": "Window pairs",
+    "weight": 0.25
+  }
+]

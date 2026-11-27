@@ -1,0 +1,56 @@
+[
+  {
+    "function": "charge",
+    "args": [
+      11
+    ],
+    "expected": 26,
+    "name": "Repaired invoice / edge condition",
+    "category": "Repaired invoice",
+    "weight": 1
+  },
+  {
+    "function": "charge",
+    "args": [
+      50
+    ],
+    "expected": 65,
+    "name": "Repaired invoice / alternate route",
+    "category": "Repaired invoice",
+    "weight": 1
+  },
+  {
+    "function": "charge",
+    "args": [
+      1
+    ],
+    "expected": 7,
+    "name": "Repaired invoice / second boundary",
+    "category": "Repaired invoice",
+    "weight": 1
+  },
+  {
+    "function": "test_vectors",
+    "args": [],
+    "variant": "early_discount",
+    "name": "Parametrized tests / detect early discount",
+    "category": "Parametrized tests",
+    "weight": 1
+  },
+  {
+    "function": "test_vectors",
+    "args": [],
+    "variant": "missing_fee",
+    "name": "Parametrized tests / detect missing setup fee",
+    "category": "Parametrized tests",
+    "weight": 1
+  },
+  {
+    "function": "test_vectors",
+    "args": [],
+    "variant": "capped_total",
+    "name": "Parametrized tests / detect a capped total",
+    "category": "Parametrized tests",
+    "weight": 1
+  }
+]

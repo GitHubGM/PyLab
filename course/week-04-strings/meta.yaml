@@ -1,0 +1,16 @@
+{
+  "title": "Working with strings",
+  "objectives": [
+    "Locate characters using zero-based positions",
+    "Extract text with slices and strides",
+    "Normalize whitespace and letter case deliberately",
+    "Build transformed text without losing punctuation",
+    "Reverse a rotation using modular arithmetic"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

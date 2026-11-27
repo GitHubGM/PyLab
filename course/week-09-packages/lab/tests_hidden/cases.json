@@ -1,0 +1,83 @@
+[
+  {
+    "function": "report_rows",
+    "args": [
+      {
+        "[x]": 1
+      }
+    ],
+    "expected": [
+      [
+        "[x]",
+        1
+      ]
+    ],
+    "name": "Prepare rows / independent input",
+    "category": "Prepare rows",
+    "weight": 1
+  },
+  {
+    "function": "report_rows",
+    "args": [
+      {
+        "z": 0
+      }
+    ],
+    "expected": [
+      [
+        "z",
+        0
+      ]
+    ],
+    "name": "Prepare rows / edge condition",
+    "category": "Prepare rows",
+    "weight": 1
+  },
+  {
+    "function": "row_text",
+    "args": [
+      "A B",
+      2
+    ],
+    "expected": "A B | 2",
+    "name": "Format a row / independent input",
+    "category": "Format a row",
+    "weight": 1
+  },
+  {
+    "function": "row_text",
+    "args": [
+      "x",
+      12
+    ],
+    "expected": "x | 12",
+    "name": "Format a row / edge condition",
+    "category": "Format a row",
+    "weight": 1
+  },
+  {
+    "function": "render_report",
+    "args": [
+      {
+        "[x]": 0
+      }
+    ],
+    "expected": "STOCK\n[x] | 0\n",
+    "name": "Render report / independent input",
+    "category": "Render report",
+    "weight": 1
+  },
+  {
+    "function": "render_report",
+    "args": [
+      {
+        "c": 1,
+        "a": 2
+      }
+    ],
+    "expected": "STOCK\na | 2\nc | 1\n",
+    "name": "Render report / edge condition",
+    "category": "Render report",
+    "weight": 1
+  }
+]

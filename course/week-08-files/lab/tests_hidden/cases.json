@@ -1,0 +1,79 @@
+[
+  {
+    "function": "levels",
+    "args": [
+      "ERROR a\nERROR b\nINFO "
+    ],
+    "expected": {
+      "ERROR": 2
+    },
+    "name": "Count levels / independent input",
+    "category": "Count levels",
+    "weight": 1
+  },
+  {
+    "function": "levels",
+    "args": [
+      " warn no\n INFO ok "
+    ],
+    "expected": {
+      "INFO": 1
+    },
+    "name": "Count levels / edge condition",
+    "category": "Count levels",
+    "weight": 1
+  },
+  {
+    "function": "messages",
+    "args": [
+      "ERROR x\nERROR x",
+      "ERROR"
+    ],
+    "expected": [
+      "x",
+      "x"
+    ],
+    "name": "Filter messages / independent input",
+    "category": "Filter messages",
+    "weight": 1
+  },
+  {
+    "function": "messages",
+    "args": [
+      "INFO   one  two ",
+      "INFO"
+    ],
+    "expected": [
+      "one  two"
+    ],
+    "name": "Filter messages / edge condition",
+    "category": "Filter messages",
+    "weight": 1
+  },
+  {
+    "function": "quality",
+    "args": [
+      "WARN\nx\nERROR y"
+    ],
+    "expected": [
+      1,
+      2
+    ],
+    "name": "Report quality / independent input",
+    "category": "Report quality",
+    "weight": 1
+  },
+  {
+    "function": "quality",
+    "args": [
+      " \n INFO hi"
+    ],
+    "expected": [
+      1,
+      0
+    ],
+    "name": "Report quality / edge condition",
+    "category": "Report quality",
+    "weight": 1
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "function": "parsed",
+    "args": [
+      [
+        " -2 ",
+        "1.5"
+      ]
+    ],
+    "expected": [
+      -2
+    ],
+    "name": "Parse readings / independent input",
+    "category": "Parse readings",
+    "weight": 1
+  },
+  {
+    "function": "parsed",
+    "args": [
+      [
+        "4",
+        "4"
+      ]
+    ],
+    "expected": [
+      4,
+      4
+    ],
+    "name": "Parse readings / edge condition",
+    "category": "Parse readings",
+    "weight": 1
+  },
+  {
+    "function": "selected",
+    "args": [
+      [
+        "0",
+        "bad"
+      ],
+      0
+    ],
+    "expected": [
+      0
+    ],
+    "name": "Filter readings / independent input",
+    "category": "Filter readings",
+    "weight": 1
+  },
+  {
+    "function": "selected",
+    "args": [
+      [
+        "-4"
+      ],
+      -3
+    ],
+    "expected": [],
+    "name": "Filter readings / edge condition",
+    "category": "Filter readings",
+    "weight": 1
+  },
+  {
+    "function": "batches",
+    "args": [
+      [
+        "bad",
+        "0",
+        "2"
+      ],
+      1,
+      1
+    ],
+    "expected": [
+      [
+        2
+      ]
+    ],
+    "name": "Emit batches / independent input",
+    "category": "Emit batches",
+    "weight": 1
+  },
+  {
+    "function": "batches",
+    "args": [
+      [
+        "2",
+        "3"
+      ],
+      0,
+      2
+    ],
+    "expected": [
+      [
+        2,
+        3
+      ]
+    ],
+    "name": "Emit batches / edge condition",
+    "category": "Emit batches",
+    "weight": 1
+  }
+]

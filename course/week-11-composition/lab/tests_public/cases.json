@@ -1,0 +1,101 @@
+[
+  {
+    "function": "events",
+    "args": [
+      {
+        "a": "book"
+      },
+      [
+        [
+          "borrow",
+          "a"
+        ],
+        [
+          "borrow",
+          "a"
+        ]
+      ]
+    ],
+    "expected": [
+      true,
+      false
+    ],
+    "name": "Circulation events / worked example",
+    "category": "Circulation events",
+    "weight": 1
+  },
+  {
+    "function": "events",
+    "args": [
+      {},
+      [
+        [
+          "return",
+          "x"
+        ]
+      ]
+    ],
+    "expected": [
+      false
+    ],
+    "name": "Circulation events / boundary example",
+    "category": "Circulation events",
+    "weight": 1
+  },
+  {
+    "function": "available",
+    "args": [
+      {
+        "a": "book",
+        "r": "reference"
+      },
+      []
+    ],
+    "expected": [
+      "a"
+    ],
+    "name": "Available books / worked example",
+    "category": "Available books",
+    "weight": 1
+  },
+  {
+    "function": "available",
+    "args": [
+      {},
+      []
+    ],
+    "expected": [],
+    "name": "Available books / boundary example",
+    "category": "Available books",
+    "weight": 1
+  },
+  {
+    "function": "outstanding",
+    "args": [
+      {
+        "a": "book"
+      },
+      [
+        [
+          "borrow",
+          "a"
+        ]
+      ]
+    ],
+    "expected": 1,
+    "name": "Outstanding loans / worked example",
+    "category": "Outstanding loans",
+    "weight": 1
+  },
+  {
+    "function": "outstanding",
+    "args": [
+      {},
+      []
+    ],
+    "expected": 0,
+    "name": "Outstanding loans / boundary example",
+    "category": "Outstanding loans",
+    "weight": 1
+  }
+]

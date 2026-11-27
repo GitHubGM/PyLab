@@ -1,0 +1,16 @@
+{
+  "title": "Iterators, generators and decorators",
+  "objectives": [
+    "Distinguish an iterable from its iterator",
+    "Explain consumption and exhaustion",
+    "Yield values while retaining local state",
+    "Wrap a function without losing its return value",
+    "Compose lazy stages and materialize only the final result"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

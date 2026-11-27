@@ -1,0 +1,112 @@
+[
+  {
+    "function": "device_label",
+    "args": [
+      "X Y",
+      4
+    ],
+    "expected": "X Y-4",
+    "name": "Name a device / independent input",
+    "category": "Name a device",
+    "weight": 0.25
+  },
+  {
+    "function": "device_label",
+    "args": [
+      "q",
+      11
+    ],
+    "expected": "q-11",
+    "name": "Name a device / edge condition",
+    "category": "Name a device",
+    "weight": 0.25
+  },
+  {
+    "function": "ticks",
+    "args": [
+      -2,
+      3
+    ],
+    "expected": [
+      -1,
+      0,
+      1
+    ],
+    "name": "Tick a counter / independent input",
+    "category": "Tick a counter",
+    "weight": 0.25
+  },
+  {
+    "function": "ticks",
+    "args": [
+      1,
+      1
+    ],
+    "expected": [
+      2
+    ],
+    "name": "Tick a counter / edge condition",
+    "category": "Tick a counter",
+    "weight": 0.25
+  },
+  {
+    "function": "two_counters",
+    "args": [
+      2,
+      "BBB"
+    ],
+    "expected": [
+      2,
+      5
+    ],
+    "name": "Independent counters / independent input",
+    "category": "Independent counters",
+    "weight": 0.25
+  },
+  {
+    "function": "two_counters",
+    "args": [
+      -1,
+      "AA"
+    ],
+    "expected": [
+      1,
+      -1
+    ],
+    "name": "Independent counters / edge condition",
+    "category": "Independent counters",
+    "weight": 0.25
+  },
+  {
+    "function": "ledger_trace",
+    "args": [
+      1,
+      [
+        0
+      ]
+    ],
+    "expected": [
+      1
+    ],
+    "name": "Inspect a ledger / independent input",
+    "category": "Inspect a ledger",
+    "weight": 0.25
+  },
+  {
+    "function": "ledger_trace",
+    "args": [
+      0,
+      [
+        -2,
+        3
+      ]
+    ],
+    "expected": [
+      -2,
+      1
+    ],
+    "name": "Inspect a ledger / edge condition",
+    "category": "Inspect a ledger",
+    "weight": 0.25
+  }
+]

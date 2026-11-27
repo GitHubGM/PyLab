@@ -1,0 +1,16 @@
+{
+  "title": "Files, CSV, JSON and exceptions",
+  "objectives": [
+    "Read and close a text file with a context manager",
+    "Parse quoted CSV fields using the standard library",
+    "Convert JSON text into Python values",
+    "Catch a specific expected parsing failure",
+    "Separate malformed records from valid zero measurements"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "function": "mean",
+    "args": [
+      [
+        2,
+        4,
+        9
+      ]
+    ],
+    "expected": 5,
+    "name": "Class mean / worked example",
+    "category": "Class mean",
+    "weight": 1
+  },
+  {
+    "function": "mean",
+    "args": [
+      []
+    ],
+    "expected": null,
+    "name": "Class mean / boundary example",
+    "category": "Class mean",
+    "weight": 1
+  },
+  {
+    "function": "median",
+    "args": [
+      [
+        9,
+        1,
+        4
+      ]
+    ],
+    "expected": 4,
+    "name": "Middle score / worked example",
+    "category": "Middle score",
+    "weight": 1
+  },
+  {
+    "function": "median",
+    "args": [
+      [
+        8,
+        2
+      ]
+    ],
+    "expected": 5,
+    "name": "Middle score / boundary example",
+    "category": "Middle score",
+    "weight": 1
+  },
+  {
+    "function": "ranks",
+    "args": [
+      [
+        7,
+        9,
+        7
+      ]
+    ],
+    "expected": [
+      2,
+      1,
+      2
+    ],
+    "name": "Student ranks / worked example",
+    "category": "Student ranks",
+    "weight": 1
+  },
+  {
+    "function": "ranks",
+    "args": [
+      []
+    ],
+    "expected": [],
+    "name": "Student ranks / boundary example",
+    "category": "Student ranks",
+    "weight": 1
+  }
+]

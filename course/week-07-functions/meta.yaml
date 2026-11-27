@@ -1,0 +1,16 @@
+{
+  "title": "Functions, parameters and scope",
+  "objectives": [
+    "Distinguish an argument from a parameter",
+    "Trace local variables across two calls",
+    "Design small functions with explicit return values",
+    "Use safe defaults for optional information",
+    "Explain the base case and progress of a recursive call"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

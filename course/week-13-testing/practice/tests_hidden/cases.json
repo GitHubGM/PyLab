@@ -1,0 +1,119 @@
+[
+  {
+    "function": "nonnegative",
+    "args": [
+      4
+    ],
+    "expected": 4,
+    "name": "Repair a clamp / independent input",
+    "category": "Repair a clamp",
+    "weight": 0.25
+  },
+  {
+    "function": "nonnegative",
+    "args": [
+      0.5
+    ],
+    "expected": 0.5,
+    "name": "Repair a clamp / edge condition",
+    "category": "Repair a clamp",
+    "weight": 0.25
+  },
+  {
+    "function": "inside",
+    "args": [
+      3,
+      3,
+      3
+    ],
+    "expected": false,
+    "name": "Test an interval / independent input",
+    "category": "Test an interval",
+    "weight": 0.25
+  },
+  {
+    "function": "inside",
+    "args": [
+      0,
+      1,
+      4
+    ],
+    "expected": false,
+    "name": "Test an interval / edge condition",
+    "category": "Test an interval",
+    "weight": 0.25
+  },
+  {
+    "function": "first_difference",
+    "args": [
+      [
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "expected": 1,
+    "name": "Locate a mismatch / independent input",
+    "category": "Locate a mismatch",
+    "weight": 0.25
+  },
+  {
+    "function": "first_difference",
+    "args": [
+      [
+        9
+      ],
+      [
+        0
+      ]
+    ],
+    "expected": 0,
+    "name": "Locate a mismatch / edge condition",
+    "category": "Locate a mismatch",
+    "weight": 0.25
+  },
+  {
+    "function": "failures",
+    "args": [
+      [
+        [
+          "x",
+          0,
+          1
+        ],
+        [
+          "x",
+          2,
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      "x",
+      "x"
+    ],
+    "name": "Summarize failed cases / independent input",
+    "category": "Summarize failed cases",
+    "weight": 0.25
+  },
+  {
+    "function": "failures",
+    "args": [
+      [
+        [
+          "z",
+          "1",
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      "z"
+    ],
+    "name": "Summarize failed cases / edge condition",
+    "category": "Summarize failed cases",
+    "weight": 0.25
+  }
+]

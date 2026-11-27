@@ -1,0 +1,110 @@
+[
+  {
+    "function": "scaled",
+    "args": [
+      -4,
+      2
+    ],
+    "expected": -8,
+    "name": "Apply a rate / independent input",
+    "category": "Apply a rate",
+    "weight": 0.25
+  },
+  {
+    "function": "scaled",
+    "args": [
+      1.5,
+      2
+    ],
+    "expected": 3,
+    "name": "Apply a rate / edge condition",
+    "category": "Apply a rate",
+    "weight": 0.25
+  },
+  {
+    "function": "clamp",
+    "args": [
+      9,
+      0,
+      8
+    ],
+    "expected": 8,
+    "name": "Clamp an amount / independent input",
+    "category": "Clamp an amount",
+    "weight": 0.25
+  },
+  {
+    "function": "clamp",
+    "args": [
+      2,
+      3,
+      3
+    ],
+    "expected": 3,
+    "name": "Clamp an amount / edge condition",
+    "category": "Clamp an amount",
+    "weight": 0.25
+  },
+  {
+    "function": "nested_sum",
+    "args": [
+      -2
+    ],
+    "expected": -2,
+    "name": "Sum nested amounts / independent input",
+    "category": "Sum nested amounts",
+    "weight": 0.25
+  },
+  {
+    "function": "nested_sum",
+    "args": [
+      [
+        [],
+        [
+          4,
+          [
+            -1
+          ]
+        ]
+      ]
+    ],
+    "expected": 3,
+    "name": "Sum nested amounts / edge condition",
+    "category": "Sum nested amounts",
+    "weight": 0.25
+  },
+  {
+    "function": "add_entry",
+    "args": [
+      [
+        1,
+        1
+      ],
+      1
+    ],
+    "expected": [
+      1,
+      1,
+      1
+    ],
+    "name": "Accumulate without mutation / independent input",
+    "category": "Accumulate without mutation",
+    "weight": 0.25
+  },
+  {
+    "function": "add_entry",
+    "args": [
+      [
+        "A"
+      ],
+      "B"
+    ],
+    "expected": [
+      "A",
+      "B"
+    ],
+    "name": "Accumulate without mutation / edge condition",
+    "category": "Accumulate without mutation",
+    "weight": 0.25
+  }
+]

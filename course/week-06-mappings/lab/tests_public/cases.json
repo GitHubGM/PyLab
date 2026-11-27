@@ -1,0 +1,100 @@
+[
+  {
+    "function": "inventory",
+    "args": [
+      {
+        "a": 2
+      },
+      [
+        [
+          "a",
+          -1
+        ],
+        [
+          "b",
+          3
+        ]
+      ]
+    ],
+    "expected": {
+      "a": 1,
+      "b": 3
+    },
+    "name": "Apply movements / worked example",
+    "category": "Apply movements",
+    "weight": 1
+  },
+  {
+    "function": "inventory",
+    "args": [
+      {},
+      [
+        [
+          "x",
+          -1
+        ]
+      ]
+    ],
+    "expected": {},
+    "name": "Apply movements / boundary example",
+    "category": "Apply movements",
+    "weight": 1
+  },
+  {
+    "function": "reorder",
+    "args": [
+      {
+        "a": 2,
+        "b": 4
+      },
+      3
+    ],
+    "expected": [
+      "a"
+    ],
+    "name": "Reorder list / worked example",
+    "category": "Reorder list",
+    "weight": 1
+  },
+  {
+    "function": "reorder",
+    "args": [
+      {},
+      5
+    ],
+    "expected": [],
+    "name": "Reorder list / boundary example",
+    "category": "Reorder list",
+    "weight": 1
+  },
+  {
+    "function": "worth",
+    "args": [
+      {
+        "a": 2,
+        "b": 1
+      },
+      {
+        "a": 3,
+        "b": 4
+      }
+    ],
+    "expected": 10,
+    "name": "Value on hand / worked example",
+    "category": "Value on hand",
+    "weight": 1
+  },
+  {
+    "function": "worth",
+    "args": [
+      {
+        "a": 2
+      },
+      {}
+    ],
+    "expected": 0,
+    "name": "Value on hand / boundary example",
+    "category": "Value on hand",
+    "weight": 1
+  }
+]

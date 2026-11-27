@@ -1,0 +1,94 @@
+[
+  {
+    "function": "exchange",
+    "args": [
+      0,
+      3
+    ],
+    "expected": 0,
+    "name": "Exchange amount / independent input",
+    "category": "Exchange amount",
+    "weight": 1
+  },
+  {
+    "function": "exchange",
+    "args": [
+      15,
+      0.5
+    ],
+    "expected": 7.5,
+    "name": "Exchange amount / edge condition",
+    "category": "Exchange amount",
+    "weight": 1
+  },
+  {
+    "function": "allowance",
+    "args": [
+      [
+        5,
+        8
+      ],
+      9
+    ],
+    "expected": 9,
+    "name": "Claim allowance / independent input",
+    "category": "Claim allowance",
+    "weight": 1
+  },
+  {
+    "function": "allowance",
+    "args": [
+      [
+        7
+      ],
+      0
+    ],
+    "expected": 0,
+    "name": "Claim allowance / edge condition",
+    "category": "Claim allowance",
+    "weight": 1
+  },
+  {
+    "function": "category_totals",
+    "args": [
+      [
+        [
+          "food",
+          3
+        ],
+        [
+          "food",
+          -3
+        ]
+      ]
+    ],
+    "expected": {
+      "food": 0
+    },
+    "name": "Group claim totals / independent input",
+    "category": "Group claim totals",
+    "weight": 1
+  },
+  {
+    "function": "category_totals",
+    "args": [
+      [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          2
+        ]
+      ]
+    ],
+    "expected": {
+      "a": 1,
+      "b": 2
+    },
+    "name": "Group claim totals / edge condition",
+    "category": "Group claim totals",
+    "weight": 1
+  }
+]

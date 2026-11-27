@@ -1,0 +1,16 @@
+{
+  "title": "Inheritance and composition",
+  "objectives": [
+    "Override an inherited method while preserving its contract",
+    "Extend initialization with super",
+    "Predict dynamic method dispatch",
+    "Compose a service from collaborating objects",
+    "Keep policy and changing availability separate"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

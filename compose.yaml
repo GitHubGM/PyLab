@@ -1,0 +1,92 @@
+name: pylab
+x-backend: &backend
+  build: {context: ., target: application}
+  environment: &env
+    DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    REDIS_URL: redis://redis:6379/0
+    RUNNER_URL: http://runner:8081
+    RUNNER_TOKEN: ${RUNNER_TOKEN:?set RUNNER_TOKEN}
+  networks: [backend]
+services:
+  seed:
+    <<: *backend
+    profiles: [tools]
+    environment:
+      <<: *env
+      TEACHER_PASSWORD: ${TEACHER_PASSWORD:-}
+      STUDENT_PASSWORD: ${STUDENT_PASSWORD:-}
+    command: [python, -m, backend.seed]
+    depends_on:
+      api: {condition: service_healthy}
+  validator:
+    <<: *backend
+    build: {context: ., target: validation}
+    profiles: [tools]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pylab
+      POSTGRES_USER: pylab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    networks: [backend]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U pylab]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, "yes"]
+    volumes: [redisdata:/data]
+    networks: [backend]
+  api:
+    <<: *backend
+    command: [sh, -ec, "alembic upgrade head && exec uvicorn backend.api:app --host 0.0.0.0 --port 8000"]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://localhost:8000/api/settings',timeout=2).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+  dispatcher:
+    <<: *backend
+    command: [python, -m, backend.dispatch]
+    depends_on: [api, redis]
+  worker:
+    <<: *backend
+    command: [rq, worker, --path, /srv, --serializer, rq.serializers.JSONSerializer, --url, "redis://redis:6379/0", pylab]
+    depends_on: [api, runner]
+  runner:
+    build: ./runner
+    environment:
+      RUNNER_TOKEN: ${RUNNER_TOKEN:?set RUNNER_TOKEN}
+    volumes: [/var/run/docker.sock:/var/run/docker.sock]
+    networks: [backend]
+    depends_on: [sandbox, proxy]
+  sandbox:
+    image: pylab-sandbox:local
+    build: ./sandbox
+    command: [python, -V]
+    network_mode: none
+  proxy:
+    image: nginx:1.27-alpine
+    volumes: [./proxy.conf:/etc/nginx/conf.d/default.conf:ro]
+    networks: [packages, egress]
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:${WEB_PORT:-8443}:443"]
+    networks: [frontend, backend]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  dbdata:
+  redisdata:
+networks:
+  backend: {internal: true}
+  frontend: {}
+  packages: {name: pylab-packages, internal: true}
+  egress: {}
+

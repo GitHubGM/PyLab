@@ -1,0 +1,16 @@
+{
+  "title": "Classes, methods and independent state",
+  "objectives": [
+    "Construct separate instances with their own attributes",
+    "Explain how self identifies the receiving instance",
+    "Distinguish a state change from a returned observation",
+    "Maintain a nonnegative balance through operations",
+    "Test a sequence of method calls through observable results"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

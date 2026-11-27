@@ -1,0 +1,39 @@
+name: PyLab verification
+on: [push, pull_request]
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TEACHER_PASSWORD: ci-local-teacher-secret
+      STUDENT_PASSWORD: ci-local-student-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Configure disposable stack
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up --build -d
+          for attempt in $(seq 1 60); do
+            if curl --fail --insecure --silent https://localhost:8443/api/settings; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Check the HTTP link upgrades to the published HTTPS port
+        run: |
+          redirect=$(curl --silent --show-error --output /dev/null --write-out '%{http_code} %{redirect_url}' 'http://localhost:8443/api/settings?check=1')
+          test "$redirect" = '307 https://localhost:8443/api/settings?check=1'
+      - run: make seed
+      - run: make test
+      - run: make validate-course
+      - run: cd frontend && npm install --no-audit && npx playwright install --with-deps chromium
+      - run: cd frontend && npx playwright test
+      - if: failure()
+        run: docker compose logs --tail=120
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: {name: browser-failure, path: frontend/test-results/}
+      - if: always()
+        run: docker compose down --volumes

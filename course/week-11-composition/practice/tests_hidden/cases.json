@@ -1,0 +1,115 @@
+[
+  {
+    "function": "loan_days",
+    "args": [
+      "magazine"
+    ],
+    "expected": 3,
+    "name": "Policy duration / independent input",
+    "category": "Policy duration",
+    "weight": 0.25
+  },
+  {
+    "function": "loan_days",
+    "args": [
+      "book"
+    ],
+    "expected": 14,
+    "name": "Policy duration / ordinary item",
+    "category": "Policy duration",
+    "weight": 0.25
+  },
+  {
+    "function": "late_fee",
+    "args": [
+      "reference",
+      20
+    ],
+    "expected": 0,
+    "name": "Price a late item / independent input",
+    "category": "Price a late item",
+    "weight": 0.25
+  },
+  {
+    "function": "late_fee",
+    "args": [
+      "magazine",
+      5
+    ],
+    "expected": 4,
+    "name": "Price a late item / edge condition",
+    "category": "Price a late item",
+    "weight": 0.25
+  },
+  {
+    "function": "titles",
+    "args": [
+      {
+        "b": "Bee"
+      },
+      [
+        "b",
+        "b"
+      ]
+    ],
+    "expected": [
+      "Bee",
+      "Bee"
+    ],
+    "name": "Compose labels / independent input",
+    "category": "Compose labels",
+    "weight": 0.25
+  },
+  {
+    "function": "titles",
+    "args": [
+      {},
+      [
+        "z"
+      ]
+    ],
+    "expected": [
+      null
+    ],
+    "name": "Compose labels / edge condition",
+    "category": "Compose labels",
+    "weight": 0.25
+  },
+  {
+    "function": "lendable",
+    "args": [
+      [
+        [
+          "z",
+          "book"
+        ],
+        [
+          "a",
+          "magazine"
+        ]
+      ]
+    ],
+    "expected": [
+      "a",
+      "z"
+    ],
+    "name": "Policy inventory / independent input",
+    "category": "Policy inventory",
+    "weight": 0.25
+  },
+  {
+    "function": "lendable",
+    "args": [
+      [
+        [
+          "x",
+          "reference"
+        ]
+      ]
+    ],
+    "expected": [],
+    "name": "Policy inventory / edge condition",
+    "category": "Policy inventory",
+    "weight": 0.25
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "function": "read_lines",
+    "args": [
+      "single.txt"
+    ],
+    "expected": [
+      "x"
+    ],
+    "name": "Read supplied text / independent input",
+    "category": "Read supplied text",
+    "weight": 0.25
+  },
+  {
+    "function": "read_lines",
+    "args": [
+      "absent.txt"
+    ],
+    "expected": [],
+    "name": "Read supplied text / edge condition",
+    "category": "Read supplied text",
+    "weight": 0.25
+  },
+  {
+    "function": "integers",
+    "args": [
+      " -2 \n1.5"
+    ],
+    "expected": [
+      -2
+    ],
+    "name": "Safe integers / independent input",
+    "category": "Safe integers",
+    "weight": 0.25
+  },
+  {
+    "function": "integers",
+    "args": [
+      "1\n1"
+    ],
+    "expected": [
+      1,
+      1
+    ],
+    "name": "Safe integers / edge condition",
+    "category": "Safe integers",
+    "weight": 0.25
+  },
+  {
+    "function": "names",
+    "args": [
+      "name\n\"Li, Bo\"\n"
+    ],
+    "expected": [
+      "Li, Bo"
+    ],
+    "name": "CSV names / independent input",
+    "category": "CSV names",
+    "weight": 0.25
+  },
+  {
+    "function": "names",
+    "args": [
+      "id,name\n1,\n2,A"
+    ],
+    "expected": [
+      "A"
+    ],
+    "name": "CSV names / edge condition",
+    "category": "CSV names",
+    "weight": 0.25
+  },
+  {
+    "function": "object_or_empty",
+    "args": [
+      "bad"
+    ],
+    "expected": {},
+    "name": "Safe JSON object / independent input",
+    "category": "Safe JSON object",
+    "weight": 0.25
+  },
+  {
+    "function": "object_or_empty",
+    "args": [
+      "{\"a\":[1]}"
+    ],
+    "expected": {
+      "a": [
+        1
+      ]
+    },
+    "name": "Safe JSON object / edge condition",
+    "category": "Safe JSON object",
+    "weight": 0.25
+  }
+]

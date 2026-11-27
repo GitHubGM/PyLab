@@ -1,0 +1,18 @@
+{
+  "title": "Testing, debugging and mutation analysis",
+  "objectives": [
+    "Write assertions with independently derived expected values",
+    "Parametrize a pytest check with meaningful cases",
+    "Reduce a failure to a decisive boundary input",
+    "Explain the difference between an incorrect result and an exception",
+    "Evaluate test strength by distinguishing several faulty implementations"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [
+    "pytest==8.3.5"
+  ],
+  "time_limit": 12
+}

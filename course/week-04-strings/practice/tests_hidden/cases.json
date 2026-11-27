@@ -1,0 +1,84 @@
+[
+  {
+    "function": "badge",
+    "args": [
+      "a b"
+    ],
+    "expected": "A B",
+    "name": "Trim a badge / independent input",
+    "category": "Trim a badge",
+    "weight": 0.25
+  },
+  {
+    "function": "badge",
+    "args": [
+      "Noor"
+    ],
+    "expected": "NOOR",
+    "name": "Trim a badge / edge condition",
+    "category": "Trim a badge",
+    "weight": 0.25
+  },
+  {
+    "function": "suffix",
+    "args": [
+      "x",
+      5
+    ],
+    "expected": "x",
+    "name": "Take a suffix / independent input",
+    "category": "Take a suffix",
+    "weight": 0.25
+  },
+  {
+    "function": "suffix",
+    "args": [
+      "",
+      1
+    ],
+    "expected": "",
+    "name": "Take a suffix / edge condition",
+    "category": "Take a suffix",
+    "weight": 0.25
+  },
+  {
+    "function": "vowels",
+    "args": [
+      ""
+    ],
+    "expected": 0,
+    "name": "Count vowels / independent input",
+    "category": "Count vowels",
+    "weight": 0.25
+  },
+  {
+    "function": "vowels",
+    "args": [
+      "E-e"
+    ],
+    "expected": 2,
+    "name": "Count vowels / edge condition",
+    "category": "Count vowels",
+    "weight": 0.25
+  },
+  {
+    "function": "mask",
+    "args": [
+      ""
+    ],
+    "expected": "",
+    "name": "Mask an identifier / independent input",
+    "category": "Mask an identifier",
+    "weight": 0.25
+  },
+  {
+    "function": "mask",
+    "args": [
+      "a-b"
+    ],
+    "expected": "*-b",
+    "name": "Mask an identifier / edge condition",
+    "category": "Mask an identifier",
+    "weight": 0.25
+  }
+]

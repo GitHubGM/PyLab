@@ -1,0 +1,113 @@
+[
+  {
+    "function": "query_string",
+    "args": [
+      "North Hall"
+    ],
+    "expected": "site=North+Hall",
+    "name": "Build a query / worked example",
+    "category": "Build a query",
+    "weight": 0.25
+  },
+  {
+    "function": "query_string",
+    "args": [
+      ""
+    ],
+    "expected": "site=",
+    "name": "Build a query / boundary example",
+    "category": "Build a query",
+    "weight": 0.25
+  },
+  {
+    "function": "payload",
+    "args": [
+      200,
+      {
+        "v": 1
+      }
+    ],
+    "expected": {
+      "v": 1
+    },
+    "name": "Interpret a response / worked example",
+    "category": "Interpret a response",
+    "weight": 0.25
+  },
+  {
+    "function": "payload",
+    "args": [
+      404,
+      0
+    ],
+    "expected": null,
+    "name": "Interpret a response / boundary example",
+    "category": "Interpret a response",
+    "weight": 0.25
+  },
+  {
+    "function": "at_least",
+    "args": [
+      [
+        [
+          "B",
+          3
+        ],
+        [
+          "A",
+          4
+        ]
+      ],
+      3
+    ],
+    "expected": [
+      "A",
+      "B"
+    ],
+    "name": "Select observations / worked example",
+    "category": "Select observations",
+    "weight": 0.25
+  },
+  {
+    "function": "at_least",
+    "args": [
+      [],
+      0
+    ],
+    "expected": [],
+    "name": "Select observations / boundary example",
+    "category": "Select observations",
+    "weight": 0.25
+  },
+  {
+    "function": "station_totals",
+    "args": [
+      [
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          2
+        ]
+      ]
+    ],
+    "expected": {
+      "A": 3
+    },
+    "name": "Aggregate by station / worked example",
+    "category": "Aggregate by station",
+    "weight": 0.25
+  },
+  {
+    "function": "station_totals",
+    "args": [
+      []
+    ],
+    "expected": {},
+    "name": "Aggregate by station / boundary example",
+    "category": "Aggregate by station",
+    "weight": 0.25
+  }
+]

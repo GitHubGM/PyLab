@@ -1,0 +1,79 @@
+[
+  {
+    "function": "exchange",
+    "args": [
+      12,
+      2
+    ],
+    "expected": 24,
+    "name": "Exchange amount / worked example",
+    "category": "Exchange amount",
+    "weight": 1
+  },
+  {
+    "function": "exchange",
+    "args": [
+      8
+    ],
+    "expected": 8,
+    "name": "Exchange amount / boundary example",
+    "category": "Exchange amount",
+    "weight": 1
+  },
+  {
+    "function": "allowance",
+    "args": [
+      [
+        2,
+        5
+      ],
+      10
+    ],
+    "expected": 7,
+    "name": "Claim allowance / worked example",
+    "category": "Claim allowance",
+    "weight": 1
+  },
+  {
+    "function": "allowance",
+    "args": [
+      [],
+      8
+    ],
+    "expected": 0,
+    "name": "Claim allowance / boundary example",
+    "category": "Claim allowance",
+    "weight": 1
+  },
+  {
+    "function": "category_totals",
+    "args": [
+      [
+        [
+          "rail",
+          7
+        ],
+        [
+          "rail",
+          2
+        ]
+      ]
+    ],
+    "expected": {
+      "rail": 9
+    },
+    "name": "Group claim totals / worked example",
+    "category": "Group claim totals",
+    "weight": 1
+  },
+  {
+    "function": "category_totals",
+    "args": [
+      []
+    ],
+    "expected": {},
+    "name": "Group claim totals / boundary example",
+    "category": "Group claim totals",
+    "weight": 1
+  }
+]

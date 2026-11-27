@@ -1,0 +1,140 @@
+[
+  {
+    "function": "frequencies",
+    "args": [
+      [
+        "A",
+        "a"
+      ]
+    ],
+    "expected": {
+      "A": 1,
+      "a": 1
+    },
+    "name": "Count labels / independent input",
+    "category": "Count labels",
+    "weight": 0.25
+  },
+  {
+    "function": "frequencies",
+    "args": [
+      [
+        "",
+        ""
+      ]
+    ],
+    "expected": {
+      "": 2
+    },
+    "name": "Count labels / edge condition",
+    "category": "Count labels",
+    "weight": 0.25
+  },
+  {
+    "function": "shared",
+    "args": [
+      [
+        "z",
+        "A"
+      ],
+      [
+        "A",
+        "z"
+      ]
+    ],
+    "expected": [
+      "A",
+      "z"
+    ],
+    "name": "Common codes / independent input",
+    "category": "Common codes",
+    "weight": 0.25
+  },
+  {
+    "function": "shared",
+    "args": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "expected": [],
+    "name": "Common codes / edge condition",
+    "category": "Common codes",
+    "weight": 0.25
+  },
+  {
+    "function": "by_room",
+    "args": [
+      [
+        [
+          "A",
+          "X"
+        ],
+        [
+          "A",
+          "X"
+        ]
+      ]
+    ],
+    "expected": {
+      "A": [
+        "X",
+        "X"
+      ]
+    },
+    "name": "Group names / independent input",
+    "category": "Group names",
+    "weight": 0.25
+  },
+  {
+    "function": "by_room",
+    "args": [
+      [
+        [
+          "",
+          "N"
+        ]
+      ]
+    ],
+    "expected": {
+      "": [
+        "N"
+      ]
+    },
+    "name": "Group names / edge condition",
+    "category": "Group names",
+    "weight": 0.25
+  },
+  {
+    "function": "leaders",
+    "args": [
+      {
+        "x": -3,
+        "y": -4
+      }
+    ],
+    "expected": [
+      "x"
+    ],
+    "name": "Winning keys / independent input",
+    "category": "Winning keys",
+    "weight": 0.25
+  },
+  {
+    "function": "leaders",
+    "args": [
+      {
+        "z": 0
+      }
+    ],
+    "expected": [
+      "z"
+    ],
+    "name": "Winning keys / edge condition",
+    "category": "Winning keys",
+    "weight": 0.25
+  }
+]

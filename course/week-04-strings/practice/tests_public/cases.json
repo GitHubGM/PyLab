@@ -1,0 +1,84 @@
+[
+  {
+    "function": "badge",
+    "args": [
+      " ada "
+    ],
+    "expected": "ADA",
+    "name": "Trim a badge / worked example",
+    "category": "Trim a badge",
+    "weight": 0.25
+  },
+  {
+    "function": "badge",
+    "args": [
+      "  "
+    ],
+    "expected": "",
+    "name": "Trim a badge / boundary example",
+    "category": "Trim a badge",
+    "weight": 0.25
+  },
+  {
+    "function": "suffix",
+    "args": [
+      "python",
+      3
+    ],
+    "expected": "hon",
+    "name": "Take a suffix / worked example",
+    "category": "Take a suffix",
+    "weight": 0.25
+  },
+  {
+    "function": "suffix",
+    "args": [
+      "abc",
+      0
+    ],
+    "expected": "",
+    "name": "Take a suffix / boundary example",
+    "category": "Take a suffix",
+    "weight": 0.25
+  },
+  {
+    "function": "vowels",
+    "args": [
+      "Audio"
+    ],
+    "expected": 4,
+    "name": "Count vowels / worked example",
+    "category": "Count vowels",
+    "weight": 0.25
+  },
+  {
+    "function": "vowels",
+    "args": [
+      "sky"
+    ],
+    "expected": 0,
+    "name": "Count vowels / boundary example",
+    "category": "Count vowels",
+    "weight": 0.25
+  },
+  {
+    "function": "mask",
+    "args": [
+      "12345"
+    ],
+    "expected": "***45",
+    "name": "Mask an identifier / worked example",
+    "category": "Mask an identifier",
+    "weight": 0.25
+  },
+  {
+    "function": "mask",
+    "args": [
+      "7"
+    ],
+    "expected": "7",
+    "name": "Mask an identifier / boundary example",
+    "category": "Mask an identifier",
+    "weight": 0.25
+  }
+]

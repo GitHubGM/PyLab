@@ -1,0 +1,94 @@
+[
+  {
+    "function": "read_lines",
+    "args": [
+      "morning.txt"
+    ],
+    "expected": [
+      "a",
+      "",
+      "b"
+    ],
+    "name": "Read supplied text / worked example",
+    "category": "Read supplied text",
+    "weight": 0.25
+  },
+  {
+    "function": "read_lines",
+    "args": [
+      "empty.txt"
+    ],
+    "expected": [],
+    "name": "Read supplied text / boundary example",
+    "category": "Read supplied text",
+    "weight": 0.25
+  },
+  {
+    "function": "integers",
+    "args": [
+      "3\nbad\n0"
+    ],
+    "expected": [
+      3,
+      0
+    ],
+    "name": "Safe integers / worked example",
+    "category": "Safe integers",
+    "weight": 0.25
+  },
+  {
+    "function": "integers",
+    "args": [
+      ""
+    ],
+    "expected": [],
+    "name": "Safe integers / boundary example",
+    "category": "Safe integers",
+    "weight": 0.25
+  },
+  {
+    "function": "names",
+    "args": [
+      "name\nMira\nLi\n"
+    ],
+    "expected": [
+      "Mira",
+      "Li"
+    ],
+    "name": "CSV names / worked example",
+    "category": "CSV names",
+    "weight": 0.25
+  },
+  {
+    "function": "names",
+    "args": [
+      "name\n"
+    ],
+    "expected": [],
+    "name": "CSV names / boundary example",
+    "category": "CSV names",
+    "weight": 0.25
+  },
+  {
+    "function": "object_or_empty",
+    "args": [
+      "{\"x\":0}"
+    ],
+    "expected": {
+      "x": 0
+    },
+    "name": "Safe JSON object / worked example",
+    "category": "Safe JSON object",
+    "weight": 0.25
+  },
+  {
+    "function": "object_or_empty",
+    "args": [
+      "[]"
+    ],
+    "expected": {},
+    "name": "Safe JSON object / boundary example",
+    "category": "Safe JSON object",
+    "weight": 0.25
+  }
+]

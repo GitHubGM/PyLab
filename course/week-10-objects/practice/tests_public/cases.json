@@ -1,0 +1,105 @@
+[
+  {
+    "function": "device_label",
+    "args": [
+      "meter",
+      2
+    ],
+    "expected": "meter-2",
+    "name": "Name a device / worked example",
+    "category": "Name a device",
+    "weight": 0.25
+  },
+  {
+    "function": "device_label",
+    "args": [
+      "A",
+      0
+    ],
+    "expected": "A-0",
+    "name": "Name a device / boundary example",
+    "category": "Name a device",
+    "weight": 0.25
+  },
+  {
+    "function": "ticks",
+    "args": [
+      3,
+      2
+    ],
+    "expected": [
+      4,
+      5
+    ],
+    "name": "Tick a counter / worked example",
+    "category": "Tick a counter",
+    "weight": 0.25
+  },
+  {
+    "function": "ticks",
+    "args": [
+      0,
+      0
+    ],
+    "expected": [],
+    "name": "Tick a counter / boundary example",
+    "category": "Tick a counter",
+    "weight": 0.25
+  },
+  {
+    "function": "two_counters",
+    "args": [
+      0,
+      "ABA"
+    ],
+    "expected": [
+      2,
+      1
+    ],
+    "name": "Independent counters / worked example",
+    "category": "Independent counters",
+    "weight": 0.25
+  },
+  {
+    "function": "two_counters",
+    "args": [
+      1,
+      ""
+    ],
+    "expected": [
+      1,
+      1
+    ],
+    "name": "Independent counters / boundary example",
+    "category": "Independent counters",
+    "weight": 0.25
+  },
+  {
+    "function": "ledger_trace",
+    "args": [
+      3,
+      [
+        2,
+        -1
+      ]
+    ],
+    "expected": [
+      5,
+      4
+    ],
+    "name": "Inspect a ledger / worked example",
+    "category": "Inspect a ledger",
+    "weight": 0.25
+  },
+  {
+    "function": "ledger_trace",
+    "args": [
+      0,
+      []
+    ],
+    "expected": [],
+    "name": "Inspect a ledger / boundary example",
+    "category": "Inspect a ledger",
+    "weight": 0.25
+  }
+]

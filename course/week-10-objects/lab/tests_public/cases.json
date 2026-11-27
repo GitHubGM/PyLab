@@ -1,0 +1,107 @@
+[
+  {
+    "function": "closing",
+    "args": [
+      10,
+      [
+        [
+          "deposit",
+          5
+        ],
+        [
+          "withdraw",
+          4
+        ]
+      ]
+    ],
+    "expected": 11,
+    "name": "Closing balance / worked example",
+    "category": "Closing balance",
+    "weight": 1
+  },
+  {
+    "function": "closing",
+    "args": [
+      0,
+      []
+    ],
+    "expected": 0,
+    "name": "Closing balance / boundary example",
+    "category": "Closing balance",
+    "weight": 1
+  },
+  {
+    "function": "decisions",
+    "args": [
+      2,
+      [
+        [
+          "withdraw",
+          2
+        ],
+        [
+          "withdraw",
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      true,
+      false
+    ],
+    "name": "Acceptance decisions / worked example",
+    "category": "Acceptance decisions",
+    "weight": 1
+  },
+  {
+    "function": "decisions",
+    "args": [
+      0,
+      [
+        [
+          "deposit",
+          0
+        ]
+      ]
+    ],
+    "expected": [
+      false
+    ],
+    "name": "Acceptance decisions / boundary example",
+    "category": "Acceptance decisions",
+    "weight": 1
+  },
+  {
+    "function": "balances",
+    "args": [
+      2,
+      [
+        [
+          "withdraw",
+          3
+        ],
+        [
+          "deposit",
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      3
+    ],
+    "name": "Accepted history / worked example",
+    "category": "Accepted history",
+    "weight": 1
+  },
+  {
+    "function": "balances",
+    "args": [
+      0,
+      []
+    ],
+    "expected": [],
+    "name": "Accepted history / boundary example",
+    "category": "Accepted history",
+    "weight": 1
+  }
+]

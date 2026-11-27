@@ -1,0 +1,92 @@
+[
+  {
+    "function": "whole_boxes",
+    "args": [
+      9,
+      4
+    ],
+    "expected": 3,
+    "name": "Round a requirement / worked example",
+    "category": "Round a requirement",
+    "weight": 0.25
+  },
+  {
+    "function": "whole_boxes",
+    "args": [
+      0,
+      4
+    ],
+    "expected": 0,
+    "name": "Round a requirement / boundary example",
+    "category": "Round a requirement",
+    "weight": 0.25
+  },
+  {
+    "function": "requirement",
+    "args": [
+      "rich",
+      "13.9.4"
+    ],
+    "expected": "rich==13.9.4",
+    "name": "Describe a pin / worked example",
+    "category": "Describe a pin",
+    "weight": 0.25
+  },
+  {
+    "function": "requirement",
+    "args": [
+      "x",
+      "1.0"
+    ],
+    "expected": "x==1.0",
+    "name": "Describe a pin / boundary example",
+    "category": "Describe a pin",
+    "weight": 0.25
+  },
+  {
+    "function": "manifest",
+    "args": [
+      {
+        "b": "2.0",
+        "a": "1.0"
+      }
+    ],
+    "expected": "a==1.0\nb==2.0",
+    "name": "Build a manifest / worked example",
+    "category": "Build a manifest",
+    "weight": 0.25
+  },
+  {
+    "function": "manifest",
+    "args": [
+      {}
+    ],
+    "expected": "",
+    "name": "Build a manifest / boundary example",
+    "category": "Build a manifest",
+    "weight": 0.25
+  },
+  {
+    "function": "rich_label",
+    "args": [
+      [
+        "North",
+        "lab"
+      ]
+    ],
+    "expected": "North lab",
+    "name": "Join styled labels / worked example",
+    "category": "Join styled labels",
+    "weight": 0.25
+  },
+  {
+    "function": "rich_label",
+    "args": [
+      []
+    ],
+    "expected": "",
+    "name": "Join styled labels / boundary example",
+    "category": "Join styled labels",
+    "weight": 0.25
+  }
+]

@@ -1,0 +1,129 @@
+[
+  {
+    "function": "frequencies",
+    "args": [
+      [
+        "a",
+        "a",
+        "b"
+      ]
+    ],
+    "expected": {
+      "a": 2,
+      "b": 1
+    },
+    "name": "Count labels / worked example",
+    "category": "Count labels",
+    "weight": 0.25
+  },
+  {
+    "function": "frequencies",
+    "args": [
+      []
+    ],
+    "expected": {},
+    "name": "Count labels / boundary example",
+    "category": "Count labels",
+    "weight": 0.25
+  },
+  {
+    "function": "shared",
+    "args": [
+      [
+        "b",
+        "a"
+      ],
+      [
+        "b",
+        "b"
+      ]
+    ],
+    "expected": [
+      "b"
+    ],
+    "name": "Common codes / worked example",
+    "category": "Common codes",
+    "weight": 0.25
+  },
+  {
+    "function": "shared",
+    "args": [
+      [],
+      [
+        "x"
+      ]
+    ],
+    "expected": [],
+    "name": "Common codes / boundary example",
+    "category": "Common codes",
+    "weight": 0.25
+  },
+  {
+    "function": "by_room",
+    "args": [
+      [
+        [
+          "A",
+          "Jo"
+        ],
+        [
+          "B",
+          "Li"
+        ],
+        [
+          "A",
+          "Mo"
+        ]
+      ]
+    ],
+    "expected": {
+      "A": [
+        "Jo",
+        "Mo"
+      ],
+      "B": [
+        "Li"
+      ]
+    },
+    "name": "Group names / worked example",
+    "category": "Group names",
+    "weight": 0.25
+  },
+  {
+    "function": "by_room",
+    "args": [
+      []
+    ],
+    "expected": {},
+    "name": "Group names / boundary example",
+    "category": "Group names",
+    "weight": 0.25
+  },
+  {
+    "function": "leaders",
+    "args": [
+      {
+        "b": 2,
+        "a": 2,
+        "c": 1
+      }
+    ],
+    "expected": [
+      "a",
+      "b"
+    ],
+    "name": "Winning keys / worked example",
+    "category": "Winning keys",
+    "weight": 0.25
+  },
+  {
+    "function": "leaders",
+    "args": [
+      {}
+    ],
+    "expected": [],
+    "name": "Winning keys / boundary example",
+    "category": "Winning keys",
+    "weight": 0.25
+  }
+]

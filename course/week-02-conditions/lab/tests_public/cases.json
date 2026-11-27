@@ -1,0 +1,64 @@
+[
+  {
+    "function": "usage",
+    "args": [
+      6
+    ],
+    "expected": 12,
+    "name": "Usage charge / worked example",
+    "category": "Usage charge",
+    "weight": 1
+  },
+  {
+    "function": "usage",
+    "args": [
+      10
+    ],
+    "expected": 20,
+    "name": "Usage charge / boundary example",
+    "category": "Usage charge",
+    "weight": 1
+  },
+  {
+    "function": "bill",
+    "args": [
+      8,
+      false
+    ],
+    "expected": 21,
+    "name": "Monthly bill / worked example",
+    "category": "Monthly bill",
+    "weight": 1
+  },
+  {
+    "function": "bill",
+    "args": [
+      0,
+      true
+    ],
+    "expected": 0,
+    "name": "Monthly bill / boundary example",
+    "category": "Monthly bill",
+    "weight": 1
+  },
+  {
+    "function": "band",
+    "args": [
+      0
+    ],
+    "expected": "idle",
+    "name": "Statement category / worked example",
+    "category": "Statement category",
+    "weight": 1
+  },
+  {
+    "function": "band",
+    "args": [
+      10
+    ],
+    "expected": "standard",
+    "name": "Statement category / boundary example",
+    "category": "Statement category",
+    "weight": 1
+  }
+]

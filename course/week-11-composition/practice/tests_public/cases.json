@@ -1,0 +1,105 @@
+[
+  {
+    "function": "loan_days",
+    "args": [
+      "book"
+    ],
+    "expected": 14,
+    "name": "Policy duration / worked example",
+    "category": "Policy duration",
+    "weight": 0.25
+  },
+  {
+    "function": "loan_days",
+    "args": [
+      "reference"
+    ],
+    "expected": 0,
+    "name": "Policy duration / boundary example",
+    "category": "Policy duration",
+    "weight": 0.25
+  },
+  {
+    "function": "late_fee",
+    "args": [
+      "book",
+      15
+    ],
+    "expected": 2,
+    "name": "Price a late item / worked example",
+    "category": "Price a late item",
+    "weight": 0.25
+  },
+  {
+    "function": "late_fee",
+    "args": [
+      "magazine",
+      3
+    ],
+    "expected": 0,
+    "name": "Price a late item / boundary example",
+    "category": "Price a late item",
+    "weight": 0.25
+  },
+  {
+    "function": "titles",
+    "args": [
+      {
+        "a": "Atlas"
+      },
+      [
+        "a",
+        "x"
+      ]
+    ],
+    "expected": [
+      "Atlas",
+      null
+    ],
+    "name": "Compose labels / worked example",
+    "category": "Compose labels",
+    "weight": 0.25
+  },
+  {
+    "function": "titles",
+    "args": [
+      {},
+      []
+    ],
+    "expected": [],
+    "name": "Compose labels / boundary example",
+    "category": "Compose labels",
+    "weight": 0.25
+  },
+  {
+    "function": "lendable",
+    "args": [
+      [
+        [
+          "a",
+          "reference"
+        ],
+        [
+          "b",
+          "book"
+        ]
+      ]
+    ],
+    "expected": [
+      "b"
+    ],
+    "name": "Policy inventory / worked example",
+    "category": "Policy inventory",
+    "weight": 0.25
+  },
+  {
+    "function": "lendable",
+    "args": [
+      []
+    ],
+    "expected": [],
+    "name": "Policy inventory / boundary example",
+    "category": "Policy inventory",
+    "weight": 0.25
+  }
+]

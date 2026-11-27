@@ -1,0 +1,20 @@
+{
+  "title": "Data analysis with NumPy, pandas and Matplotlib",
+  "objectives": [
+    "Convert observations to numeric values with an explicit missing-data policy",
+    "Apply array operations and masks",
+    "Group a data frame and export ordinary Python values",
+    "Construct a figure with the noninteractive Agg backend",
+    "Relate chart labels and heights to the reported aggregation"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [
+    "numpy==2.2.6",
+    "pandas==2.2.3",
+    "matplotlib==3.10.1"
+  ],
+  "time_limit": 12
+}

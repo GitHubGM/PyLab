@@ -1,0 +1,86 @@
+[
+  {
+    "function": "freezing",
+    "args": [
+      4
+    ],
+    "expected": false,
+    "name": "Freezing alert / worked example",
+    "category": "Freezing alert",
+    "weight": 0.25
+  },
+  {
+    "function": "freezing",
+    "args": [
+      0
+    ],
+    "expected": true,
+    "name": "Freezing alert / boundary example",
+    "category": "Freezing alert",
+    "weight": 0.25
+  },
+  {
+    "function": "admit",
+    "args": [
+      12,
+      true
+    ],
+    "expected": true,
+    "name": "Gate admission / worked example",
+    "category": "Gate admission",
+    "weight": 0.25
+  },
+  {
+    "function": "admit",
+    "args": [
+      16,
+      false
+    ],
+    "expected": true,
+    "name": "Gate admission / boundary example",
+    "category": "Gate admission",
+    "weight": 0.25
+  },
+  {
+    "function": "sign_label",
+    "args": [
+      -2
+    ],
+    "expected": "negative",
+    "name": "Three-way label / worked example",
+    "category": "Three-way label",
+    "weight": 0.25
+  },
+  {
+    "function": "sign_label",
+    "args": [
+      0
+    ],
+    "expected": "zero",
+    "name": "Three-way label / boundary example",
+    "category": "Three-way label",
+    "weight": 0.25
+  },
+  {
+    "function": "booking",
+    "args": [
+      7,
+      true
+    ],
+    "expected": 3,
+    "name": "Booking price / worked example",
+    "category": "Booking price",
+    "weight": 0.25
+  },
+  {
+    "function": "booking",
+    "args": [
+      12,
+      false
+    ],
+    "expected": 7,
+    "name": "Booking price / boundary example",
+    "category": "Booking price",
+    "weight": 0.25
+  }
+]

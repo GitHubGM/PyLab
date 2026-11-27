@@ -1,0 +1,56 @@
+[
+  {
+    "function": "charge",
+    "args": [
+      0
+    ],
+    "expected": 0,
+    "name": "Repaired invoice / worked example",
+    "category": "Repaired invoice",
+    "weight": 1
+  },
+  {
+    "function": "charge",
+    "args": [
+      2
+    ],
+    "expected": 9,
+    "name": "Repaired invoice / boundary example",
+    "category": "Repaired invoice",
+    "weight": 1
+  },
+  {
+    "function": "charge",
+    "args": [
+      10
+    ],
+    "expected": 25,
+    "name": "Repaired invoice / independent input",
+    "category": "Repaired invoice",
+    "weight": 1
+  },
+  {
+    "function": "test_vectors",
+    "args": [],
+    "variant": "correct",
+    "name": "Parametrized tests / valid expectations",
+    "category": "Parametrized tests",
+    "weight": 1
+  },
+  {
+    "function": "test_vectors",
+    "args": [],
+    "variant": "flat_rate",
+    "name": "Parametrized tests / detect flat unit price",
+    "category": "Parametrized tests",
+    "weight": 1
+  },
+  {
+    "function": "test_vectors",
+    "args": [],
+    "variant": "empty_fee",
+    "name": "Parametrized tests / detect empty-order charge",
+    "category": "Parametrized tests",
+    "weight": 1
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "function": "report_rows",
+    "args": [
+      {
+        "b": 2,
+        "a": 0
+      }
+    ],
+    "expected": [
+      [
+        "a",
+        0
+      ],
+      [
+        "b",
+        2
+      ]
+    ],
+    "name": "Prepare rows / worked example",
+    "category": "Prepare rows",
+    "weight": 1
+  },
+  {
+    "function": "report_rows",
+    "args": [
+      {}
+    ],
+    "expected": [],
+    "name": "Prepare rows / boundary example",
+    "category": "Prepare rows",
+    "weight": 1
+  },
+  {
+    "function": "row_text",
+    "args": [
+      "pen",
+      4
+    ],
+    "expected": "pen | 4",
+    "name": "Format a row / worked example",
+    "category": "Format a row",
+    "weight": 1
+  },
+  {
+    "function": "row_text",
+    "args": [
+      "[a]",
+      0
+    ],
+    "expected": "[a] | 0",
+    "name": "Format a row / boundary example",
+    "category": "Format a row",
+    "weight": 1
+  },
+  {
+    "function": "render_report",
+    "args": [
+      {
+        "pen": 3
+      }
+    ],
+    "expected": "STOCK\npen | 3\n",
+    "name": "Render report / worked example",
+    "category": "Render report",
+    "weight": 1
+  },
+  {
+    "function": "render_report",
+    "args": [
+      {}
+    ],
+    "expected": "STOCK\n",
+    "name": "Render report / boundary example",
+    "category": "Render report",
+    "weight": 1
+  }
+]

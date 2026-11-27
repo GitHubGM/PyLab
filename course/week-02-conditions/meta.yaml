@@ -1,0 +1,16 @@
+{
+  "title": "Conditions and boolean logic",
+  "objectives": [
+    "Express inclusive and exclusive thresholds",
+    "Distinguish assignment from comparison",
+    "Predict which branch wins when conditions overlap",
+    "Use boolean combinations to represent eligibility",
+    "Check a policy at its exact boundary"
+  ],
+  "points": {
+    "practice": 10,
+    "lab": 20
+  },
+  "required_packages": [],
+  "time_limit": 6
+}

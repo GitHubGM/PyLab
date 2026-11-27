@@ -1,0 +1,122 @@
+[
+  {
+    "function": "prefix",
+    "args": [
+      [
+        2,
+        4,
+        6
+      ],
+      2
+    ],
+    "expected": [
+      2,
+      4
+    ],
+    "name": "Copy a prefix / worked example",
+    "category": "Copy a prefix",
+    "weight": 0.25
+  },
+  {
+    "function": "prefix",
+    "args": [
+      [],
+      3
+    ],
+    "expected": [],
+    "name": "Copy a prefix / boundary example",
+    "category": "Copy a prefix",
+    "weight": 0.25
+  },
+  {
+    "function": "passing",
+    "args": [
+      [
+        4,
+        7,
+        4
+      ],
+      4
+    ],
+    "expected": [
+      4,
+      7,
+      4
+    ],
+    "name": "Keep passing scores / worked example",
+    "category": "Keep passing scores",
+    "weight": 0.25
+  },
+  {
+    "function": "passing",
+    "args": [
+      [],
+      0
+    ],
+    "expected": [],
+    "name": "Keep passing scores / boundary example",
+    "category": "Keep passing scores",
+    "weight": 0.25
+  },
+  {
+    "function": "changes",
+    "args": [
+      [
+        3,
+        7,
+        2
+      ]
+    ],
+    "expected": [
+      4,
+      -5
+    ],
+    "name": "Adjacent changes / worked example",
+    "category": "Adjacent changes",
+    "weight": 0.25
+  },
+  {
+    "function": "changes",
+    "args": [
+      [
+        8
+      ]
+    ],
+    "expected": [],
+    "name": "Adjacent changes / boundary example",
+    "category": "Adjacent changes",
+    "weight": 0.25
+  },
+  {
+    "function": "pair_totals",
+    "args": [
+      [
+        [
+          1,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    ],
+    "expected": [
+      3,
+      9
+    ],
+    "name": "Ordered pairs / worked example",
+    "category": "Ordered pairs",
+    "weight": 0.25
+  },
+  {
+    "function": "pair_totals",
+    "args": [
+      []
+    ],
+    "expected": [],
+    "name": "Ordered pairs / boundary example",
+    "category": "Ordered pairs",
+    "weight": 0.25
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "function": "parsed",
+    "args": [
+      [
+        "3",
+        "x",
+        "0"
+      ]
+    ],
+    "expected": [
+      3,
+      0
+    ],
+    "name": "Parse readings / worked example",
+    "category": "Parse readings",
+    "weight": 1
+  },
+  {
+    "function": "parsed",
+    "args": [
+      []
+    ],
+    "expected": [],
+    "name": "Parse readings / boundary example",
+    "category": "Parse readings",
+    "weight": 1
+  },
+  {
+    "function": "selected",
+    "args": [
+      [
+        "3",
+        "-1",
+        "2"
+      ],
+      2
+    ],
+    "expected": [
+      3,
+      2
+    ],
+    "name": "Filter readings / worked example",
+    "category": "Filter readings",
+    "weight": 1
+  },
+  {
+    "function": "selected",
+    "args": [
+      [],
+      0
+    ],
+    "expected": [],
+    "name": "Filter readings / boundary example",
+    "category": "Filter readings",
+    "weight": 1
+  },
+  {
+    "function": "batches",
+    "args": [
+      [
+        "1",
+        "2",
+        "3"
+      ],
+      0,
+      2
+    ],
+    "expected": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "name": "Emit batches / worked example",
+    "category": "Emit batches",
+    "weight": 1
+  },
+  {
+    "function": "batches",
+    "args": [
+      [],
+      1,
+      3
+    ],
+    "expected": [],
+    "name": "Emit batches / boundary example",
+    "category": "Emit batches",
+    "weight": 1
+  }
+]

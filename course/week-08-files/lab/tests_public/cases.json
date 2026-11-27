@@ -1,0 +1,75 @@
+[
+  {
+    "function": "levels",
+    "args": [
+      "INFO start\nWARN slow"
+    ],
+    "expected": {
+      "INFO": 1,
+      "WARN": 1
+    },
+    "name": "Count levels / worked example",
+    "category": "Count levels",
+    "weight": 1
+  },
+  {
+    "function": "levels",
+    "args": [
+      "bad"
+    ],
+    "expected": {},
+    "name": "Count levels / boundary example",
+    "category": "Count levels",
+    "weight": 1
+  },
+  {
+    "function": "messages",
+    "args": [
+      "WARN a b\nINFO go",
+      "WARN"
+    ],
+    "expected": [
+      "a b"
+    ],
+    "name": "Filter messages / worked example",
+    "category": "Filter messages",
+    "weight": 1
+  },
+  {
+    "function": "messages",
+    "args": [
+      "",
+      "INFO"
+    ],
+    "expected": [],
+    "name": "Filter messages / boundary example",
+    "category": "Filter messages",
+    "weight": 1
+  },
+  {
+    "function": "quality",
+    "args": [
+      "INFO a\nbad\n\n"
+    ],
+    "expected": [
+      1,
+      1
+    ],
+    "name": "Report quality / worked example",
+    "category": "Report quality",
+    "weight": 1
+  },
+  {
+    "function": "quality",
+    "args": [
+      ""
+    ],
+    "expected": [
+      0,
+      0
+    ],
+    "name": "Report quality / boundary example",
+    "category": "Report quality",
+    "weight": 1
+  }
+]
