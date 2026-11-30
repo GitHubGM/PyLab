@@ -1,0 +1,23 @@
+{
+  "Apply a rate": "Коэффициентті қолдану",
+  "Apply a rate / worked example": "Коэффициентті қолдану / тапсырмадағы мысал",
+  "Apply a rate / boundary example": "Коэффициентті қолдану / шеткі жағдай",
+  "Clamp an amount": "Мәнді аралықпен шектеу",
+  "Clamp an amount / worked example": "Мәнді аралықпен шектеу / тапсырмадағы мысал",
+  "Clamp an amount / boundary example": "Мәнді аралықпен шектеу / шеткі жағдай",
+  "Sum nested amounts": "Кірістірілген мәндердің қосындысы",
+  "Sum nested amounts / worked example": "Кірістірілген мәндердің қосындысы / тапсырмадағы мысал",
+  "Sum nested amounts / boundary example": "Кірістірілген мәндердің қосындысы / шеткі жағдай",
+  "Accumulate without mutation": "Бастапқы тізімді өзгертпей толықтыру",
+  "Accumulate without mutation / worked example": "Бастапқы тізімді өзгертпей толықтыру / тапсырмадағы мысал",
+  "Accumulate without mutation / boundary example": "Бастапқы тізімді өзгертпей толықтыру / шеткі жағдай",
+  "Exchange amount": "Валютаны айырбастау",
+  "Exchange amount / worked example": "Валютаны айырбастау / тапсырмадағы мысал",
+  "Exchange amount / boundary example": "Валютаны айырбастау / шеткі жағдай",
+  "Claim allowance": "Өтелетін соманы есептеу",
+  "Claim allowance / worked example": "Өтелетін соманы есептеу / тапсырмадағы мысал",
+  "Claim allowance / boundary example": "Өтелетін соманы есептеу / шеткі жағдай",
+  "Group claim totals": "Шығын санаттары бойынша жиынтық сома",
+  "Group claim totals / worked example": "Шығын санаттары бойынша жиынтық сома / тапсырмадағы мысал",
+  "Group claim totals / boundary example": "Шығын санаттары бойынша жиынтық сома / шеткі жағдай"
+}

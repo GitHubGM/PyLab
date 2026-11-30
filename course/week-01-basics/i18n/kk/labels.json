@@ -1,0 +1,23 @@
+{
+  "Basket subtotal": "Себеттегі тауарлардың сомасы",
+  "Basket subtotal / boundary example": "Себеттегі тауарлардың сомасы / шекаралық жағдай",
+  "Basket subtotal / worked example": "Себеттегі тауарлардың сомасы / шешуі көрсетілген мысал",
+  "Convert distance": "Қашықтықты түрлендіру",
+  "Convert distance / boundary example": "Қашықтықты түрлендіру / шекаралық жағдай",
+  "Convert distance / worked example": "Қашықтықты түрлендіру / шешуі көрсетілген мысал",
+  "Convert temperature": "Температураны түрлендіру",
+  "Convert temperature / boundary example": "Температураны түрлендіру / шекаралық жағдай",
+  "Convert temperature / worked example": "Температураны түрлендіру / шешуі көрсетілген мысал",
+  "Elapsed minutes": "Өткен уақытты минутпен есептеу",
+  "Elapsed minutes / boundary example": "Өткен уақытты минутпен есептеу / шекаралық жағдай",
+  "Elapsed minutes / worked example": "Өткен уақытты минутпен есептеу / шешуі көрсетілген мысал",
+  "Format a reading": "Датчик көрсеткішін пішімдеу",
+  "Format a reading / boundary example": "Датчик көрсеткішін пішімдеу / шекаралық жағдай",
+  "Format a reading / worked example": "Датчик көрсеткішін пішімдеу / шешуі көрсетілген мысал",
+  "Print a duration label": "Уақыт ұзақтығының жазбасы",
+  "Print a duration label / boundary example": "Уақыт ұзақтығының жазбасы / шекаралық жағдай",
+  "Print a duration label / worked example": "Уақыт ұзақтығының жазбасы / шешуі көрсетілген мысал",
+  "Share a bill": "Шотты тең бөлу",
+  "Share a bill / boundary example": "Шотты тең бөлу / шекаралық жағдай",
+  "Share a bill / worked example": "Шотты тең бөлу / шешуі көрсетілген мысал"
+}

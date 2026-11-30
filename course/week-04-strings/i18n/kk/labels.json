@@ -1,0 +1,23 @@
+{
+  "Rotate text": "Мәтінді цикл бойынша ығыстыру",
+  "Decode text": "Шифрланған мәтінді ашу",
+  "Measure edits": "Өзгерген позицияларды санау",
+  "Rotate text / worked example": "Мәтінді цикл бойынша ығыстыру / талданған мысал",
+  "Rotate text / boundary example": "Мәтінді цикл бойынша ығыстыру / шекаралық мысал",
+  "Decode text / worked example": "Шифрланған мәтінді ашу / талданған мысал",
+  "Decode text / boundary example": "Шифрланған мәтінді ашу / шекаралық мысал",
+  "Measure edits / worked example": "Өзгерген позицияларды санау / талданған мысал",
+  "Measure edits / boundary example": "Өзгерген позицияларды санау / шекаралық мысал",
+  "Trim a badge": "Бейдждегі есімді реттеу",
+  "Take a suffix": "Жолдың соңын бөліп алу",
+  "Count vowels": "Дауысты әріптерді санау",
+  "Mask an identifier": "Идентификаторды бүркемелеу",
+  "Trim a badge / worked example": "Бейдждегі есімді реттеу / талданған мысал",
+  "Trim a badge / boundary example": "Бейдждегі есімді реттеу / шекаралық мысал",
+  "Take a suffix / worked example": "Жолдың соңын бөліп алу / талданған мысал",
+  "Take a suffix / boundary example": "Жолдың соңын бөліп алу / шекаралық мысал",
+  "Count vowels / worked example": "Дауысты әріптерді санау / талданған мысал",
+  "Count vowels / boundary example": "Дауысты әріптерді санау / шекаралық мысал",
+  "Mask an identifier / worked example": "Идентификаторды бүркемелеу / талданған мысал",
+  "Mask an identifier / boundary example": "Идентификаторды бүркемелеу / шекаралық мысал"
+}

@@ -1,0 +1,23 @@
+{
+  "Rotate text": "Циклический сдвиг текста",
+  "Decode text": "Расшифровка текста",
+  "Measure edits": "Подсчёт изменённых позиций",
+  "Rotate text / worked example": "Циклический сдвиг текста / разобранный пример",
+  "Rotate text / boundary example": "Циклический сдвиг текста / граничный пример",
+  "Decode text / worked example": "Расшифровка текста / разобранный пример",
+  "Decode text / boundary example": "Расшифровка текста / граничный пример",
+  "Measure edits / worked example": "Подсчёт изменённых позиций / разобранный пример",
+  "Measure edits / boundary example": "Подсчёт изменённых позиций / граничный пример",
+  "Trim a badge": "Оформление имени на бейдже",
+  "Take a suffix": "Выделение суффикса",
+  "Count vowels": "Подсчёт гласных",
+  "Mask an identifier": "Маскирование идентификатора",
+  "Trim a badge / worked example": "Оформление имени на бейдже / разобранный пример",
+  "Trim a badge / boundary example": "Оформление имени на бейдже / граничный пример",
+  "Take a suffix / worked example": "Выделение суффикса / разобранный пример",
+  "Take a suffix / boundary example": "Выделение суффикса / граничный пример",
+  "Count vowels / worked example": "Подсчёт гласных / разобранный пример",
+  "Count vowels / boundary example": "Подсчёт гласных / граничный пример",
+  "Mask an identifier / worked example": "Маскирование идентификатора / разобранный пример",
+  "Mask an identifier / boundary example": "Маскирование идентификатора / граничный пример"
+}

@@ -1,0 +1,23 @@
+{
+  "Apply a rate": "Применение коэффициента",
+  "Apply a rate / worked example": "Применение коэффициента / пример из задания",
+  "Apply a rate / boundary example": "Применение коэффициента / граничный случай",
+  "Clamp an amount": "Ограничение значения интервалом",
+  "Clamp an amount / worked example": "Ограничение значения интервалом / пример из задания",
+  "Clamp an amount / boundary example": "Ограничение значения интервалом / граничный случай",
+  "Sum nested amounts": "Сумма вложенных значений",
+  "Sum nested amounts / worked example": "Сумма вложенных значений / пример из задания",
+  "Sum nested amounts / boundary example": "Сумма вложенных значений / граничный случай",
+  "Accumulate without mutation": "Добавление без изменения входа",
+  "Accumulate without mutation / worked example": "Добавление без изменения входа / пример из задания",
+  "Accumulate without mutation / boundary example": "Добавление без изменения входа / граничный случай",
+  "Exchange amount": "Пересчёт валюты",
+  "Exchange amount / worked example": "Пересчёт валюты / пример из задания",
+  "Exchange amount / boundary example": "Пересчёт валюты / граничный случай",
+  "Claim allowance": "Расчёт возмещения",
+  "Claim allowance / worked example": "Расчёт возмещения / пример из задания",
+  "Claim allowance / boundary example": "Расчёт возмещения / граничный случай",
+  "Group claim totals": "Итоги по категориям расходов",
+  "Group claim totals / worked example": "Итоги по категориям расходов / пример из задания",
+  "Group claim totals / boundary example": "Итоги по категориям расходов / граничный случай"
+}

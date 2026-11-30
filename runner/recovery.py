@@ -1,4 +1,4 @@
-"""Reap expired PyLab containers after an interrupted runner request or restart."""
+"""Reap expired KodDapter containers after an interrupted runner request or restart."""
 
 import logging
 import re

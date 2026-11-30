@@ -1,0 +1,23 @@
+{
+  "Consume a prefix": "Получение начальных элементов",
+  "Consume a prefix / boundary example": "Получение начальных элементов / граничный пример",
+  "Consume a prefix / worked example": "Получение начальных элементов / разобранный пример",
+  "Decorate an operation": "Декорирование операции",
+  "Decorate an operation / boundary example": "Декорирование операции / граничный пример",
+  "Decorate an operation / worked example": "Декорирование операции / разобранный пример",
+  "Emit batches": "Выдача групп",
+  "Emit batches / boundary example": "Выдача групп / граничный пример",
+  "Emit batches / worked example": "Выдача групп / разобранный пример",
+  "Filter readings": "Фильтрация показаний",
+  "Filter readings / boundary example": "Фильтрация показаний / граничный пример",
+  "Filter readings / worked example": "Фильтрация показаний / разобранный пример",
+  "Generate cumulative sums": "Генерация накопленных сумм",
+  "Generate cumulative sums / boundary example": "Генерация накопленных сумм / граничный пример",
+  "Generate cumulative sums / worked example": "Генерация накопленных сумм / разобранный пример",
+  "Parse readings": "Разбор показаний",
+  "Parse readings / boundary example": "Разбор показаний / граничный пример",
+  "Parse readings / worked example": "Разбор показаний / разобранный пример",
+  "Window pairs": "Соседние пары",
+  "Window pairs / boundary example": "Соседние пары / граничный пример",
+  "Window pairs / worked example": "Соседние пары / разобранный пример"
+}

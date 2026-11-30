@@ -1,5 +1,7 @@
 # Implementation decisions
 
+- English, Kazakh and Russian editions share one browser language setting. First visits use English. Per-week files contain translated course text and learner-visible test labels. The executable examples, interfaces, test inputs, expected values and scoring rules are common to all three editions. Stored grading results can be displayed in another language without running the submission again.
+- The application keeps its established Docker resource names, database, queue, session cookie and request headers for compatibility with existing deployments.
 - The default Compose site is local HTTPS with a self-signed certificate so secure cookies work in development. Production supplies its own TLS termination.
 - Every week has four equally weighted practice exercises and one lab. Within each exercise cases have equal weight. Results are rounded only after totaling weights and applying the late penalty. The submission stores the effective penalty calculated against its deadline at admission.
 - Early weeks use tiny supplied function headers as input/output adapters. Students fill in expressions and statements before the formal treatment of functions. Week 14 injects offline HTTP responses.

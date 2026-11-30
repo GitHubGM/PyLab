@@ -1,4 +1,6 @@
 export const en = {
+  language: 'Language',
+  requestPending: 'Awaiting review',
   courses: 'Courses',
   programming: 'Programming',
   courseTitle: 'Python Programming',
@@ -47,7 +49,7 @@ export const en = {
   json_result_required: 'Return one JSON-compatible value from the function.',
   mutation_failed:
     'The proposed test cases do not establish the required billing behavior.',
-  brand: 'PyLab',
+  brand: 'KodDapter',
   studio: 'Python learning studio',
   course: 'Course overview',
   progress: 'My progress',
@@ -57,7 +59,7 @@ export const en = {
   register: 'Create account',
   name: 'Username',
   password: 'Password',
-  newAccount: 'New to PyLab?',
+  newAccount: 'New to KodDapter?',
   existing: 'Already registered?',
   authTitle: 'Learn Python by doing.',
   authIntro: 'Fifteen weeks of lectures, practice and hands-on lab work.',
@@ -204,5 +206,6 @@ export const en = {
   controls: 'Actions',
   passwordHint: 'Temporary password',
 } as const;
-export const label = (key: string) =>
-  String((en as Record<string, string | number>)[key] ?? en.unavailable);
+export type Messages = {
+  readonly [K in keyof typeof en]: (typeof en)[K] extends number ? number : string;
+};

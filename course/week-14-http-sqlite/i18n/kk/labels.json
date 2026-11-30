@@ -1,0 +1,23 @@
+{
+  "Replay reads": "Сұрауларды ретімен орындау",
+  "Replay reads / worked example": "Сұрауларды ретімен орындау / шешуі көрсетілген мысал",
+  "Replay reads / boundary example": "Сұрауларды ретімен орындау / шекаралық жағдай",
+  "Measure fetches": "Жүктеу санын өлшеу",
+  "Measure fetches / worked example": "Жүктеу санын өлшеу / шешуі көрсетілген мысал",
+  "Measure fetches / boundary example": "Жүктеу санын өлшеу / шекаралық жағдай",
+  "Inspect cache": "Кэштің соңғы күйін тексеру",
+  "Inspect cache / worked example": "Кэштің соңғы күйін тексеру / шешуі көрсетілген мысал",
+  "Inspect cache / boundary example": "Кэштің соңғы күйін тексеру / шекаралық жағдай",
+  "Build a query": "Сұрау жолын құрастыру",
+  "Build a query / worked example": "Сұрау жолын құрастыру / шешуі көрсетілген мысал",
+  "Build a query / boundary example": "Сұрау жолын құрастыру / шекаралық жағдай",
+  "Interpret a response": "Жауапты түсіндіру",
+  "Interpret a response / worked example": "Жауапты түсіндіру / шешуі көрсетілген мысал",
+  "Interpret a response / boundary example": "Жауапты түсіндіру / шекаралық жағдай",
+  "Select observations": "Бақылауларды іріктеу",
+  "Select observations / worked example": "Бақылауларды іріктеу / шешуі көрсетілген мысал",
+  "Select observations / boundary example": "Бақылауларды іріктеу / шекаралық жағдай",
+  "Aggregate by station": "Станциялар бойынша қорытындылау",
+  "Aggregate by station / worked example": "Станциялар бойынша қорытындылау / шешуі көрсетілген мысал",
+  "Aggregate by station / boundary example": "Станциялар бойынша қорытындылау / шекаралық жағдай"
+}

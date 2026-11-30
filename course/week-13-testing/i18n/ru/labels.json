@@ -1,0 +1,22 @@
+{
+  "Repaired invoice": "Исправленный счёт",
+  "Repaired invoice / worked example": "Исправленный счёт / разобранный пример",
+  "Repaired invoice / boundary example": "Исправленный счёт / граничный случай",
+  "Repaired invoice / independent input": "Исправленный счёт / дополнительные входные данные",
+  "Parametrized tests": "Параметризованные тесты",
+  "Parametrized tests / valid expectations": "Параметризованные тесты / правильность ожидаемых значений",
+  "Parametrized tests / detect flat unit price": "Параметризованные тесты / обнаружение ошибки с единой ценой за единицу",
+  "Parametrized tests / detect empty-order charge": "Параметризованные тесты / обнаружение ошибки с платой за пустой заказ",
+  "Repair a clamp": "Исправление нижнего ограничения",
+  "Repair a clamp / worked example": "Исправление нижнего ограничения / разобранный пример",
+  "Repair a clamp / boundary example": "Исправление нижнего ограничения / граничный случай",
+  "Test an interval": "Проверка принадлежности интервалу",
+  "Test an interval / worked example": "Проверка принадлежности интервалу / разобранный пример",
+  "Test an interval / boundary example": "Проверка принадлежности интервалу / граничный случай",
+  "Locate a mismatch": "Поиск первого несовпадения",
+  "Locate a mismatch / worked example": "Поиск первого несовпадения / разобранный пример",
+  "Locate a mismatch / boundary example": "Поиск первого несовпадения / граничный случай",
+  "Summarize failed cases": "Сводка неудачных проверок",
+  "Summarize failed cases / worked example": "Сводка неудачных проверок / разобранный пример",
+  "Summarize failed cases / boundary example": "Сводка неудачных проверок / граничный случай"
+}

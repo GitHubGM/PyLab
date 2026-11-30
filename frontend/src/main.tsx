@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client';
 import Markdown from 'react-markdown';
 import highlight from 'rehype-highlight';
 import 'highlight.js/styles/github.css';
-import { api, setCSRF, Week, workId, watchJob } from './net';
-import { en } from './en';
+import { api, errorKey, setCSRF, Week, workId, watchJob } from './net';
+import { LanguageProvider, localizeContent, useLanguage, type ContentTranslations } from './i18n';
 import {
   Brand,
   CoursePage,
@@ -27,30 +27,37 @@ function Lecture({
   read: boolean;
   refresh: () => void;
 }) {
-  const [text, body] = useState(''),
-    [input, stdin] = useState(''),
+  const { t, label, locale } = useLanguage();
+  const [lesson, setLesson] = useState<{
+    text: string;
+    translations?: ContentTranslations<string>;
+  }>({ text: '' });
+  const [input, stdin] = useState(''),
     [job, out] = useState<any>(),
     [busy, spin] = useState(false),
     [error, err] = useState('');
   useEffect(() => {
-    api('/lecture/' + week)
-      .then((d) => body(d.text))
-      .catch((e) => err(String(e)));
+    let active = true;
+    api('/lecture/' + week + '?translations=true')
+      .then((d) => active && setLesson(d))
+      .catch((e) => active && err(errorKey(e)));
+    return () => { active = false; };
   }, [week]);
+  const { lang, value: text } = localizeContent(locale, lesson.text, lesson.translations);
   const blocks = text.split(/(```python\s*\n[\s\S]*?\n```)/g);
   return (
     <>
       <small>
-        {en.week} {week} / {en.lesson}
+        {t.week} {week} / {t.lesson}
       </small>
       <label>
-        {en.stdin}
+        {t.stdin}
         <input value={input} onChange={(e) => stdin(e.target.value)} />
       </label>
       <article className="prose lecture">
         {blocks.map((s, i) => (
           <React.Fragment key={i}>
-            <Markdown rehypePlugins={[highlight]}>{s}</Markdown>
+            <div lang={lang}><Markdown rehypePlugins={[highlight]}>{s}</Markdown></div>
             {s.startsWith('```python') && (
               <button
                 disabled={busy}
@@ -68,13 +75,13 @@ function Lecture({
                     );
                     await watchJob(j, out);
                   } catch (e) {
-                    err(String(e));
+                    err(errorKey(e));
                   } finally {
                     spin(false);
                   }
                 }}
               >
-                {en.runExample}
+                {t.runExample}
               </button>
             )}
           </React.Fragment>
@@ -87,17 +94,18 @@ function Lecture({
         onClick={() =>
           api('/lecture/' + week + '/read', 'POST')
             .then(refresh)
-            .catch((e) => err(String(e)))
+            .catch((e) => err(errorKey(e)))
         }
       >
-        {read ? en.complete : en.read}
+        {read ? t.complete : t.read}
       </button>
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{label(error)}</p>}
     </>
   );
 }
 
 function App() {
+  const { t, label } = useLanguage();
   const [user, setUser] = useState<Account | null>();
   const [path, route] = useState(location.hash.slice(1) || 'course');
   const [rows, setRows] = useState<Week[]>([]);
@@ -112,9 +120,9 @@ function App() {
       location.hash = 'course';
   }
   const refresh = () =>
-    api('/course')
+    api('/course?translations=true')
       .then(setRows)
-      .catch((e) => setError(String(e)));
+      .catch((e) => setError(errorKey(e)));
   useEffect(() => {
     api('/me')
       .then(signin)
@@ -126,13 +134,13 @@ function App() {
   useEffect(() => {
     if (user !== null) return;
     let active = true;
-    api('/settings')
+    api('/settings?translations=true')
       .then((settings) => {
         if (!active) return;
         setAllowed(settings.registration);
         setOutline(settings.syllabus || []);
       })
-      .catch((e) => active && setError(String(e)));
+      .catch((e) => active && setError(errorKey(e)));
     return () => {
       active = false;
     };
@@ -140,11 +148,11 @@ function App() {
   useEffect(() => {
     if (!user) return;
     let active = true;
-    api('/course')
+    api('/course?translations=true')
       .then((data) => {
         if (active) setRows(data);
       })
-      .catch((e) => active && setError(String(e)));
+      .catch((e) => active && setError(errorKey(e)));
     return () => {
       active = false;
     };
@@ -168,16 +176,16 @@ function App() {
       setError('');
       location.hash = 'course';
     } catch (e) {
-      setError(String(e));
+      setError(errorKey(e));
     }
   }
-  if (user === undefined) return <p className="container loading">{en.load}</p>;
+  if (user === undefined) return <p className="container loading">{t.load}</p>;
   return (
     <>
       <SiteHeader user={user} path={path} logout={logout} />
       {error && (
         <p role="alert" className="container">
-          {error}
+          {label(error)}
         </p>
       )}
       {user && path.startsWith('work/') ? (
@@ -212,12 +220,14 @@ function App() {
       <footer className="site-footer">
         <div className="container">
           <Brand />
-          <span>{en.studio}</span>
-          <a href="#syllabus">{en.syllabus}</a>
-          <a href="#faq">{en.faq}</a>
+          <span>{t.studio}</span>
+          <a href="#syllabus">{t.syllabus}</a>
+          <a href="#faq">{t.faq}</a>
         </div>
       </footer>
     </>
   );
 }
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(
+  <LanguageProvider><App /></LanguageProvider>,
+);

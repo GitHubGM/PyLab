@@ -1,0 +1,22 @@
+{
+  "Repaired invoice": "Түзетілген шот",
+  "Repaired invoice / worked example": "Түзетілген шот / шешуі көрсетілген мысал",
+  "Repaired invoice / boundary example": "Түзетілген шот / шекаралық жағдай",
+  "Repaired invoice / independent input": "Түзетілген шот / қосымша кіріс деректері",
+  "Parametrized tests": "Параметрленген тестілер",
+  "Parametrized tests / valid expectations": "Параметрленген тестілер / күтілетін мәндердің дұрыстығы",
+  "Parametrized tests / detect flat unit price": "Параметрленген тестілер / бірлік бағасы өзгермей қалатын қатені анықтау",
+  "Parametrized tests / detect empty-order charge": "Параметрленген тестілер / бос тапсырысқа ақы есептеу қатесін анықтау",
+  "Repair a clamp": "Төменгі шекті дұрыс қолдану",
+  "Repair a clamp / worked example": "Төменгі шекті дұрыс қолдану / шешуі көрсетілген мысал",
+  "Repair a clamp / boundary example": "Төменгі шекті дұрыс қолдану / шекаралық жағдай",
+  "Test an interval": "Аралыққа тиістілікті тексеру",
+  "Test an interval / worked example": "Аралыққа тиістілікті тексеру / шешуі көрсетілген мысал",
+  "Test an interval / boundary example": "Аралыққа тиістілікті тексеру / шекаралық жағдай",
+  "Locate a mismatch": "Бірінші айырмашылықты табу",
+  "Locate a mismatch / worked example": "Бірінші айырмашылықты табу / шешуі көрсетілген мысал",
+  "Locate a mismatch / boundary example": "Бірінші айырмашылықты табу / шекаралық жағдай",
+  "Summarize failed cases": "Сәтсіз тексерулерді жинақтау",
+  "Summarize failed cases / worked example": "Сәтсіз тексерулерді жинақтау / шешуі көрсетілген мысал",
+  "Summarize failed cases / boundary example": "Сәтсіз тексерулерді жинақтау / шекаралық жағдай"
+}

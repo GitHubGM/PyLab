@@ -1,0 +1,23 @@
+{
+  "Available books": "Книги, доступные для выдачи",
+  "Available books / boundary example": "Книги, доступные для выдачи / граничный пример",
+  "Available books / worked example": "Книги, доступные для выдачи / разобранный пример",
+  "Circulation events": "События выдачи и возврата",
+  "Circulation events / boundary example": "События выдачи и возврата / граничный пример",
+  "Circulation events / worked example": "События выдачи и возврата / разобранный пример",
+  "Compose labels": "Подбор названий по кодам",
+  "Compose labels / boundary example": "Подбор названий по кодам / граничный пример",
+  "Compose labels / worked example": "Подбор названий по кодам / разобранный пример",
+  "Outstanding loans": "Книги на руках",
+  "Outstanding loans / boundary example": "Книги на руках / граничный пример",
+  "Outstanding loans / worked example": "Книги на руках / разобранный пример",
+  "Policy duration": "Срок выдачи",
+  "Policy duration / boundary example": "Срок выдачи / граничный пример",
+  "Policy duration / worked example": "Срок выдачи / разобранный пример",
+  "Policy inventory": "Перечень изданий, разрешённых к выдаче",
+  "Policy inventory / boundary example": "Перечень изданий, разрешённых к выдаче / граничный пример",
+  "Policy inventory / worked example": "Перечень изданий, разрешённых к выдаче / разобранный пример",
+  "Price a late item": "Расчёт платы за просрочку",
+  "Price a late item / boundary example": "Расчёт платы за просрочку / граничный пример",
+  "Price a late item / worked example": "Расчёт платы за просрочку / разобранный пример"
+}

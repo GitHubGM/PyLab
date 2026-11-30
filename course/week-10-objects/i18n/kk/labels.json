@@ -1,0 +1,23 @@
+{
+  "Acceptance decisions": "Операцияны қабылдау туралы шешімдер",
+  "Acceptance decisions / boundary example": "Операцияны қабылдау туралы шешімдер / шекаралық жағдай",
+  "Acceptance decisions / worked example": "Операцияны қабылдау туралы шешімдер / тақырыпта қаралған мысал",
+  "Accepted history": "Қабылданған операциялардың тарихы",
+  "Accepted history / boundary example": "Қабылданған операциялардың тарихы / шекаралық жағдай",
+  "Accepted history / worked example": "Қабылданған операциялардың тарихы / тақырыпта қаралған мысал",
+  "Closing balance": "Соңғы қалдық",
+  "Closing balance / boundary example": "Соңғы қалдық / шекаралық жағдай",
+  "Closing balance / worked example": "Соңғы қалдық / тақырыпта қаралған мысал",
+  "Independent counters": "Тәуелсіз санауыштар",
+  "Independent counters / boundary example": "Тәуелсіз санауыштар / шекаралық жағдай",
+  "Independent counters / worked example": "Тәуелсіз санауыштар / тақырыпта қаралған мысал",
+  "Inspect a ledger": "Қалдықтар журналын тексеру",
+  "Inspect a ledger / boundary example": "Қалдықтар журналын тексеру / шекаралық жағдай",
+  "Inspect a ledger / worked example": "Қалдықтар журналын тексеру / тақырыпта қаралған мысал",
+  "Name a device": "Құрылғы белгісін құрастыру",
+  "Name a device / boundary example": "Құрылғы белгісін құрастыру / шекаралық жағдай",
+  "Name a device / worked example": "Құрылғы белгісін құрастыру / тақырыпта қаралған мысал",
+  "Tick a counter": "Санауышты арттыру",
+  "Tick a counter / boundary example": "Санауышты арттыру / шекаралық жағдай",
+  "Tick a counter / worked example": "Санауышты арттыру / тақырыпта қаралған мысал"
+}

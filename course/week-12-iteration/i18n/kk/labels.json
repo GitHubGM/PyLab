@@ -1,0 +1,23 @@
+{
+  "Consume a prefix": "Алғашқы элементтерді алу",
+  "Consume a prefix / boundary example": "Алғашқы элементтерді алу / шекаралық жағдай",
+  "Consume a prefix / worked example": "Алғашқы элементтерді алу / тақырыпта қаралған мысал",
+  "Decorate an operation": "Амалға декоратор қолдану",
+  "Decorate an operation / boundary example": "Амалға декоратор қолдану / шекаралық жағдай",
+  "Decorate an operation / worked example": "Амалға декоратор қолдану / тақырыпта қаралған мысал",
+  "Emit batches": "Топтарды шығару",
+  "Emit batches / boundary example": "Топтарды шығару / шекаралық жағдай",
+  "Emit batches / worked example": "Топтарды шығару / тақырыпта қаралған мысал",
+  "Filter readings": "Көрсеткіштерді сүзу",
+  "Filter readings / boundary example": "Көрсеткіштерді сүзу / шекаралық жағдай",
+  "Filter readings / worked example": "Көрсеткіштерді сүзу / тақырыпта қаралған мысал",
+  "Generate cumulative sums": "Жинақталған қосындыларды шығару",
+  "Generate cumulative sums / boundary example": "Жинақталған қосындыларды шығару / шекаралық жағдай",
+  "Generate cumulative sums / worked example": "Жинақталған қосындыларды шығару / тақырыпта қаралған мысал",
+  "Parse readings": "Көрсеткіштерді санға түрлендіру",
+  "Parse readings / boundary example": "Көрсеткіштерді санға түрлендіру / шекаралық жағдай",
+  "Parse readings / worked example": "Көрсеткіштерді санға түрлендіру / тақырыпта қаралған мысал",
+  "Window pairs": "Көршілес жұптар",
+  "Window pairs / boundary example": "Көршілес жұптар / шекаралық жағдай",
+  "Window pairs / worked example": "Көршілес жұптар / тақырыпта қаралған мысал"
+}

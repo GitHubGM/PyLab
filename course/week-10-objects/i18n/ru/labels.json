@@ -1,0 +1,23 @@
+{
+  "Acceptance decisions": "Решения о принятии операций",
+  "Acceptance decisions / boundary example": "Решения о принятии операций / граничный пример",
+  "Acceptance decisions / worked example": "Решения о принятии операций / разобранный пример",
+  "Accepted history": "История принятых операций",
+  "Accepted history / boundary example": "История принятых операций / граничный пример",
+  "Accepted history / worked example": "История принятых операций / разобранный пример",
+  "Closing balance": "Конечный остаток",
+  "Closing balance / boundary example": "Конечный остаток / граничный пример",
+  "Closing balance / worked example": "Конечный остаток / разобранный пример",
+  "Independent counters": "Независимые счётчики",
+  "Independent counters / boundary example": "Независимые счётчики / граничный пример",
+  "Independent counters / worked example": "Независимые счётчики / разобранный пример",
+  "Inspect a ledger": "Проверка журнала остатков",
+  "Inspect a ledger / boundary example": "Проверка журнала остатков / граничный пример",
+  "Inspect a ledger / worked example": "Проверка журнала остатков / разобранный пример",
+  "Name a device": "Метка устройства",
+  "Name a device / boundary example": "Метка устройства / граничный пример",
+  "Name a device / worked example": "Метка устройства / разобранный пример",
+  "Tick a counter": "Шаги счётчика",
+  "Tick a counter / boundary example": "Шаги счётчика / граничный пример",
+  "Tick a counter / worked example": "Шаги счётчика / разобранный пример"
+}

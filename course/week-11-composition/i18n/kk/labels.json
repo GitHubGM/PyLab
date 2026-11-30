@@ -1,0 +1,23 @@
+{
+  "Available books": "Қолға беруге дайын кітаптар",
+  "Available books / boundary example": "Қолға беруге дайын кітаптар / шекаралық жағдай",
+  "Available books / worked example": "Қолға беруге дайын кітаптар / тақырыпта қаралған мысал",
+  "Circulation events": "Беру және қайтару әрекеттері",
+  "Circulation events / boundary example": "Беру және қайтару әрекеттері / шекаралық жағдай",
+  "Circulation events / worked example": "Беру және қайтару әрекеттері / тақырыпта қаралған мысал",
+  "Compose labels": "Кодтар бойынша атауларды жинау",
+  "Compose labels / boundary example": "Кодтар бойынша атауларды жинау / шекаралық жағдай",
+  "Compose labels / worked example": "Кодтар бойынша атауларды жинау / тақырыпта қаралған мысал",
+  "Outstanding loans": "Әлі қайтарылмаған кітаптар",
+  "Outstanding loans / boundary example": "Әлі қайтарылмаған кітаптар / шекаралық жағдай",
+  "Outstanding loans / worked example": "Әлі қайтарылмаған кітаптар / тақырыпта қаралған мысал",
+  "Policy duration": "Беру мерзімі",
+  "Policy duration / boundary example": "Беру мерзімі / шекаралық жағдай",
+  "Policy duration / worked example": "Беру мерзімі / тақырыпта қаралған мысал",
+  "Policy inventory": "Беруге жарамды басылымдар тізімі",
+  "Policy inventory / boundary example": "Беруге жарамды басылымдар тізімі / шекаралық жағдай",
+  "Policy inventory / worked example": "Беруге жарамды басылымдар тізімі / тақырыпта қаралған мысал",
+  "Price a late item": "Кешігу ақысын есептеу",
+  "Price a late item / boundary example": "Кешігу ақысын есептеу / шекаралық жағдай",
+  "Price a late item / worked example": "Кешігу ақысын есептеу / тақырыпта қаралған мысал"
+}

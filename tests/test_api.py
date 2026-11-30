@@ -1,5 +1,6 @@
 """HTTP boundary tests with an isolated database. RQ and Docker have separate live suites."""
 
+from contextlib import contextmanager
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -49,6 +50,52 @@ def enter(client, name="learner", password="strong-password-123", action="regist
     assert r.status_code == 200, r.text
     client.headers["X-CSRF"] = r.json()["csrf"]
     return r
+
+
+def test_translated_course_endpoints_keep_canonical_material_and_drafts(client):
+    params = {"translations": "true"}
+    outline = client.get("/api/settings", params=params).json()["syllabus"]
+    assert len(outline) == 15
+    assert all(set(row["translations"]) == {"kk", "ru"} for row in outline)
+    assert all(
+        set(entry) == {"title", "objectives"}
+        for row in outline for entry in row["translations"].values()
+    )
+    assert client.get("/api/lecture/1", params=params).status_code == 401
+    enter(client)
+    course = client.get("/api/course", params=params).json()
+    assert course[0]["translations"] == outline[0]["translations"]
+    for path, field in [
+        ("/api/lecture/1", "text"),
+        ("/api/work/01-practice", "task"),
+        ("/api/work/01-lab", "task"),
+    ]:
+        canonical = client.get(path).json()
+        localized = client.get(path, params=params).json()
+        assert set(localized["translations"]) == {"kk", "ru"}
+        assert len({canonical[field], *localized["translations"].values()}) == 3
+        assert {key: value for key, value in localized.items() if key != "translations"} == canonical
+
+
+def test_old_submission_only_translates_visible_feedback(client):
+    enter(client)
+    queued = client.post("/api/work/01-practice/jobs", json={"action": "submit"}).json()
+    public = {"visibility": "public", "name": "Basket subtotal / worked example", "category": "Basket subtotal"}
+    hidden = {"visibility": "hidden", "category": "Basket subtotal"}
+    prior = {"status": "ok", "tests": [public, hidden]}
+    with contextmanager(api.app.dependency_overrides[database])() as db:
+        row = db.get(api.Job, queued["id"])
+        row.status = "done"
+        row.score = 10
+        row.result = prior
+        db.commit()
+    feedback = client.get("/api/jobs/" + str(queued["id"])).json()
+    assert feedback["score"] == 10
+    assert feedback["result"]["tests"] == prior["tests"]
+    labels = feedback["result"]["test_labels"]
+    assert set(labels) == {public["name"], hidden["category"]}
+    assert all(set(by_locale) == {"kk", "ru"} for by_locale in labels.values())
+    assert client.get("/api/work/01-practice/history").json()[0]["result"] == feedback["result"]
 
 
 def test_cookie_csrf_and_roles(client):

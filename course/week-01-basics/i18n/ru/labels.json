@@ -1,0 +1,23 @@
+{
+  "Basket subtotal": "Стоимость товаров в корзине",
+  "Basket subtotal / boundary example": "Стоимость товаров в корзине / граничный случай",
+  "Basket subtotal / worked example": "Стоимость товаров в корзине / разобранный пример",
+  "Convert distance": "Перевод расстояния",
+  "Convert distance / boundary example": "Перевод расстояния / граничный случай",
+  "Convert distance / worked example": "Перевод расстояния / разобранный пример",
+  "Convert temperature": "Перевод температуры",
+  "Convert temperature / boundary example": "Перевод температуры / граничный случай",
+  "Convert temperature / worked example": "Перевод температуры / разобранный пример",
+  "Elapsed minutes": "Прошедшее время в минутах",
+  "Elapsed minutes / boundary example": "Прошедшее время в минутах / граничный случай",
+  "Elapsed minutes / worked example": "Прошедшее время в минутах / разобранный пример",
+  "Format a reading": "Оформить показание датчика",
+  "Format a reading / boundary example": "Оформить показание датчика / граничный случай",
+  "Format a reading / worked example": "Оформить показание датчика / разобранный пример",
+  "Print a duration label": "Подпись длительности",
+  "Print a duration label / boundary example": "Подпись длительности / граничный случай",
+  "Print a duration label / worked example": "Подпись длительности / разобранный пример",
+  "Share a bill": "Разделить счёт поровну",
+  "Share a bill / boundary example": "Разделить счёт поровну / граничный случай",
+  "Share a bill / worked example": "Разделить счёт поровну / разобранный пример"
+}

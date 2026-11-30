@@ -1,0 +1,23 @@
+{
+  "Read supplied text": "Чтение заданного текста",
+  "Read supplied text / worked example": "Чтение заданного текста / пример из задания",
+  "Read supplied text / boundary example": "Чтение заданного текста / граничный случай",
+  "Safe integers": "Надёжное чтение целых чисел",
+  "Safe integers / worked example": "Надёжное чтение целых чисел / пример из задания",
+  "Safe integers / boundary example": "Надёжное чтение целых чисел / граничный случай",
+  "CSV names": "Имена из CSV",
+  "CSV names / worked example": "Имена из CSV / пример из задания",
+  "CSV names / boundary example": "Имена из CSV / граничный случай",
+  "Safe JSON object": "Проверка объекта JSON",
+  "Safe JSON object / worked example": "Проверка объекта JSON / пример из задания",
+  "Safe JSON object / boundary example": "Проверка объекта JSON / граничный случай",
+  "Count levels": "Подсчёт событий по уровням",
+  "Count levels / worked example": "Подсчёт событий по уровням / пример из задания",
+  "Count levels / boundary example": "Подсчёт событий по уровням / граничный случай",
+  "Filter messages": "Отбор сообщений",
+  "Filter messages / worked example": "Отбор сообщений / пример из задания",
+  "Filter messages / boundary example": "Отбор сообщений / граничный случай",
+  "Report quality": "Отчёт о качестве данных",
+  "Report quality / worked example": "Отчёт о качестве данных / пример из задания",
+  "Report quality / boundary example": "Отчёт о качестве данных / граничный случай"
+}

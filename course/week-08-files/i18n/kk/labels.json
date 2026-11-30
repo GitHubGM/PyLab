@@ -1,0 +1,23 @@
+{
+  "Read supplied text": "Берілген мәтінді оқу",
+  "Read supplied text / worked example": "Берілген мәтінді оқу / тапсырмадағы мысал",
+  "Read supplied text / boundary example": "Берілген мәтінді оқу / шеткі жағдай",
+  "Safe integers": "Бүтін сандарды сенімді оқу",
+  "Safe integers / worked example": "Бүтін сандарды сенімді оқу / тапсырмадағы мысал",
+  "Safe integers / boundary example": "Бүтін сандарды сенімді оқу / шеткі жағдай",
+  "CSV names": "CSV кестесіндегі есімдер",
+  "CSV names / worked example": "CSV кестесіндегі есімдер / тапсырмадағы мысал",
+  "CSV names / boundary example": "CSV кестесіндегі есімдер / шеткі жағдай",
+  "Safe JSON object": "JSON нысанын тексеру",
+  "Safe JSON object / worked example": "JSON нысанын тексеру / тапсырмадағы мысал",
+  "Safe JSON object / boundary example": "JSON нысанын тексеру / шеткі жағдай",
+  "Count levels": "Оқиғаларды деңгейі бойынша санау",
+  "Count levels / worked example": "Оқиғаларды деңгейі бойынша санау / тапсырмадағы мысал",
+  "Count levels / boundary example": "Оқиғаларды деңгейі бойынша санау / шеткі жағдай",
+  "Filter messages": "Хабарларды іріктеу",
+  "Filter messages / worked example": "Хабарларды іріктеу / тапсырмадағы мысал",
+  "Filter messages / boundary example": "Хабарларды іріктеу / шеткі жағдай",
+  "Report quality": "Деректер сапасы туралы есеп",
+  "Report quality / worked example": "Деректер сапасы туралы есеп / тапсырмадағы мысал",
+  "Report quality / boundary example": "Деректер сапасы туралы есеп / шеткі жағдай"
+}

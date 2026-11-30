@@ -1,0 +1,23 @@
+{
+  "Round a requirement": "Қорап санын жоғары дөңгелектеу",
+  "Round a requirement / worked example": "Қорап санын жоғары дөңгелектеу / тапсырмадағы мысал",
+  "Round a requirement / boundary example": "Қорап санын жоғары дөңгелектеу / шеткі жағдай",
+  "Describe a pin": "Бекітілген нұсқаны жазу",
+  "Describe a pin / worked example": "Бекітілген нұсқаны жазу / тапсырмадағы мысал",
+  "Describe a pin / boundary example": "Бекітілген нұсқаны жазу / шеткі жағдай",
+  "Build a manifest": "Тәуелділіктер тізімін құру",
+  "Build a manifest / worked example": "Тәуелділіктер тізімін құру / тапсырмадағы мысал",
+  "Build a manifest / boundary example": "Тәуелділіктер тізімін құру / шеткі жағдай",
+  "Join styled labels": "Мәтіндік белгілерді біріктіру",
+  "Join styled labels / worked example": "Мәтіндік белгілерді біріктіру / тапсырмадағы мысал",
+  "Join styled labels / boundary example": "Мәтіндік белгілерді біріктіру / шеткі жағдай",
+  "Prepare rows": "Дерек жолдарын дайындау",
+  "Prepare rows / worked example": "Дерек жолдарын дайындау / тапсырмадағы мысал",
+  "Prepare rows / boundary example": "Дерек жолдарын дайындау / шеткі жағдай",
+  "Format a row": "Есеп жолын пішімдеу",
+  "Format a row / worked example": "Есеп жолын пішімдеу / тапсырмадағы мысал",
+  "Format a row / boundary example": "Есеп жолын пішімдеу / шеткі жағдай",
+  "Render report": "Дайын есепті шығару",
+  "Render report / worked example": "Дайын есепті шығару / тапсырмадағы мысал",
+  "Render report / boundary example": "Дайын есепті шығару / шеткі жағдай"
+}

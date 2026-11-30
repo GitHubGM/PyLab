@@ -157,6 +157,12 @@ h3 {
 }
 .account-links {
   gap: 10px;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+.language-select {
+  font-size: 0.9rem;
+  cursor: pointer;
 }
 .avatar {
   display: grid;
@@ -628,6 +634,15 @@ td {
 @media (max-width: 680px) {
   .nav-row {
     min-height: 60px;
+    column-gap: 8px;
+  }
+  .account-links {
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+  }
+  .language-select {
+    font-size: 1rem;
   }
   .top-links {
     order: 3;

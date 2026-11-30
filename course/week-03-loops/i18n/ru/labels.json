@@ -1,0 +1,23 @@
+{
+  "Best distance": "Наименьшее расстояние",
+  "Best distance / boundary example": "Наименьшее расстояние / граничный случай",
+  "Best distance / worked example": "Наименьшее расстояние / разобранный пример",
+  "Count even turns": "Подсчёт чётных ходов",
+  "Count even turns / boundary example": "Подсчёт чётных ходов / граничный случай",
+  "Count even turns / worked example": "Подсчёт чётных ходов / разобранный пример",
+  "Game score": "Очки за игру",
+  "Game score / boundary example": "Очки за игру / граничный случай",
+  "Game score / worked example": "Очки за игру / разобранный пример",
+  "Inclusive total": "Сумма с включённой границей",
+  "Inclusive total / boundary example": "Сумма с включённой границей / граничный случай",
+  "Inclusive total / worked example": "Сумма с включённой границей / разобранный пример",
+  "Multiply rewards": "Произведение наград",
+  "Multiply rewards / boundary example": "Произведение наград / граничный случай",
+  "Multiply rewards / worked example": "Произведение наград / разобранный пример",
+  "Reach a threshold": "Достижение порога",
+  "Reach a threshold / boundary example": "Достижение порога / граничный случай",
+  "Reach a threshold / worked example": "Достижение порога / разобранный пример",
+  "Rounds played": "Сыгранные ходы",
+  "Rounds played / boundary example": "Сыгранные ходы / граничный случай",
+  "Rounds played / worked example": "Сыгранные ходы / разобранный пример"
+}

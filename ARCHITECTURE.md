@@ -1,4 +1,4 @@
-# PyLab architecture
+# KodDapter architecture
 
 The browser connects to a single web origin. Nginx serves the React bundle and proxies /api to FastAPI. PostgreSQL owns accounts, sessions, lecture completion, workspaces, package pins, submissions and policies. Redis carries RQ jobs identified by database IDs. The API takes a per-student row lock before admitting work. Workers serialize each student's jobs. Drafts and submitted snapshots are separate.
 

@@ -1,0 +1,23 @@
+{
+  "Class mean": "Средний балл группы",
+  "Middle score": "Центральная оценка",
+  "Student ranks": "Места студентов в рейтинге",
+  "Class mean / worked example": "Средний балл группы / разобранный пример",
+  "Class mean / boundary example": "Средний балл группы / граничный пример",
+  "Middle score / worked example": "Центральная оценка / разобранный пример",
+  "Middle score / boundary example": "Центральная оценка / граничный пример",
+  "Student ranks / worked example": "Места студентов в рейтинге / разобранный пример",
+  "Student ranks / boundary example": "Места студентов в рейтинге / граничный пример",
+  "Copy a prefix": "Копирование начала списка",
+  "Keep passing scores": "Отбор проходных оценок",
+  "Adjacent changes": "Разности соседних значений",
+  "Ordered pairs": "Упорядоченные пары",
+  "Copy a prefix / worked example": "Копирование начала списка / разобранный пример",
+  "Copy a prefix / boundary example": "Копирование начала списка / граничный пример",
+  "Keep passing scores / worked example": "Отбор проходных оценок / разобранный пример",
+  "Keep passing scores / boundary example": "Отбор проходных оценок / граничный пример",
+  "Adjacent changes / worked example": "Разности соседних значений / разобранный пример",
+  "Adjacent changes / boundary example": "Разности соседних значений / граничный пример",
+  "Ordered pairs / worked example": "Упорядоченные пары / разобранный пример",
+  "Ordered pairs / boundary example": "Упорядоченные пары / граничный пример"
+}

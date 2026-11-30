@@ -1,0 +1,23 @@
+{
+  "Apply movements": "Обработка движений товара",
+  "Reorder list": "Список для повторного заказа",
+  "Value on hand": "Стоимость имеющихся запасов",
+  "Apply movements / worked example": "Обработка движений товара / разобранный пример",
+  "Apply movements / boundary example": "Обработка движений товара / граничный пример",
+  "Reorder list / worked example": "Список для повторного заказа / разобранный пример",
+  "Reorder list / boundary example": "Список для повторного заказа / граничный пример",
+  "Value on hand / worked example": "Стоимость имеющихся запасов / разобранный пример",
+  "Value on hand / boundary example": "Стоимость имеющихся запасов / граничный пример",
+  "Count labels": "Подсчёт вхождений меток",
+  "Common codes": "Общие коды",
+  "Group names": "Группировка имён",
+  "Winning keys": "Ключи с наибольшим значением",
+  "Count labels / worked example": "Подсчёт вхождений меток / разобранный пример",
+  "Count labels / boundary example": "Подсчёт вхождений меток / граничный пример",
+  "Common codes / worked example": "Общие коды / разобранный пример",
+  "Common codes / boundary example": "Общие коды / граничный пример",
+  "Group names / worked example": "Группировка имён / разобранный пример",
+  "Group names / boundary example": "Группировка имён / граничный пример",
+  "Winning keys / worked example": "Ключи с наибольшим значением / разобранный пример",
+  "Winning keys / boundary example": "Ключи с наибольшим значением / граничный пример"
+}

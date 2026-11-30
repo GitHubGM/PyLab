@@ -1,0 +1,23 @@
+{
+  "Booking price": "Стоимость билета",
+  "Booking price / boundary example": "Стоимость билета / граничный случай",
+  "Booking price / worked example": "Стоимость билета / разобранный пример",
+  "Freezing alert": "Предупреждение о замерзании",
+  "Freezing alert / boundary example": "Предупреждение о замерзании / граничный случай",
+  "Freezing alert / worked example": "Предупреждение о замерзании / разобранный пример",
+  "Gate admission": "Допуск посетителя",
+  "Gate admission / boundary example": "Допуск посетителя / граничный случай",
+  "Gate admission / worked example": "Допуск посетителя / разобранный пример",
+  "Monthly bill": "Месячный счёт",
+  "Monthly bill / boundary example": "Месячный счёт / граничный случай",
+  "Monthly bill / worked example": "Месячный счёт / разобранный пример",
+  "Statement category": "Категория в квитанции",
+  "Statement category / boundary example": "Категория в квитанции / граничный случай",
+  "Statement category / worked example": "Категория в квитанции / разобранный пример",
+  "Three-way label": "Название знака числа",
+  "Three-way label / boundary example": "Название знака числа / граничный случай",
+  "Three-way label / worked example": "Название знака числа / разобранный пример",
+  "Usage charge": "Плата за потребление",
+  "Usage charge / boundary example": "Плата за потребление / граничный случай",
+  "Usage charge / worked example": "Плата за потребление / разобранный пример"
+}

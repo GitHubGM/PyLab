@@ -1,0 +1,23 @@
+{
+  "Replay reads": "Воспроизведение запросов",
+  "Replay reads / worked example": "Воспроизведение запросов / разобранный пример",
+  "Replay reads / boundary example": "Воспроизведение запросов / граничный случай",
+  "Measure fetches": "Подсчёт загрузок",
+  "Measure fetches / worked example": "Подсчёт загрузок / разобранный пример",
+  "Measure fetches / boundary example": "Подсчёт загрузок / граничный случай",
+  "Inspect cache": "Проверка содержимого кеша",
+  "Inspect cache / worked example": "Проверка содержимого кеша / разобранный пример",
+  "Inspect cache / boundary example": "Проверка содержимого кеша / граничный случай",
+  "Build a query": "Формирование строки запроса",
+  "Build a query / worked example": "Формирование строки запроса / разобранный пример",
+  "Build a query / boundary example": "Формирование строки запроса / граничный случай",
+  "Interpret a response": "Интерпретация ответа",
+  "Interpret a response / worked example": "Интерпретация ответа / разобранный пример",
+  "Interpret a response / boundary example": "Интерпретация ответа / граничный случай",
+  "Select observations": "Отбор наблюдений",
+  "Select observations / worked example": "Отбор наблюдений / разобранный пример",
+  "Select observations / boundary example": "Отбор наблюдений / граничный случай",
+  "Aggregate by station": "Агрегация по станциям",
+  "Aggregate by station / worked example": "Агрегация по станциям / разобранный пример",
+  "Aggregate by station / boundary example": "Агрегация по станциям / граничный случай"
+}

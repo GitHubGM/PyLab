@@ -1,0 +1,23 @@
+{
+  "Round a requirement": "Округление числа коробок",
+  "Round a requirement / worked example": "Округление числа коробок / пример из задания",
+  "Round a requirement / boundary example": "Округление числа коробок / граничный случай",
+  "Describe a pin": "Запись фиксированной версии",
+  "Describe a pin / worked example": "Запись фиксированной версии / пример из задания",
+  "Describe a pin / boundary example": "Запись фиксированной версии / граничный случай",
+  "Build a manifest": "Список зависимостей",
+  "Build a manifest / worked example": "Список зависимостей / пример из задания",
+  "Build a manifest / boundary example": "Список зависимостей / граничный случай",
+  "Join styled labels": "Соединение текстовых меток",
+  "Join styled labels / worked example": "Соединение текстовых меток / пример из задания",
+  "Join styled labels / boundary example": "Соединение текстовых меток / граничный случай",
+  "Prepare rows": "Подготовка строк с данными",
+  "Prepare rows / worked example": "Подготовка строк с данными / пример из задания",
+  "Prepare rows / boundary example": "Подготовка строк с данными / граничный случай",
+  "Format a row": "Оформление строки отчёта",
+  "Format a row / worked example": "Оформление строки отчёта / пример из задания",
+  "Format a row / boundary example": "Оформление строки отчёта / граничный случай",
+  "Render report": "Вывод готового отчёта",
+  "Render report / worked example": "Вывод готового отчёта / пример из задания",
+  "Render report / boundary example": "Вывод готового отчёта / граничный случай"
+}

@@ -1,12 +1,13 @@
 import { useState, useEffect, FormEvent } from 'react';
-import { api, workId } from './net';
-import { en, label } from './en';
+import { api, errorKey, workId } from './net';
+import { useLanguage } from './i18n';
 import { Output } from './Output';
 const values = (e: FormEvent<HTMLFormElement>) => {
   e.preventDefault();
   return Object.fromEntries(new FormData(e.currentTarget));
 };
 export function Admin() {
+  const { t, label, locale } = useLanguage();
   const [d, set] = useState<any>(),
     [page, pg] = useState(0),
     [msg, m] = useState(''),
@@ -15,28 +16,32 @@ export function Admin() {
     [work, w] = useState('01-practice');
   const load = () => api('/admin?page=' + page).then(set);
   useEffect(() => {
-    void load().catch((e) => m(String(e)));
+    void load().catch((e) => m(errorKey(e)));
   }, [page]);
   async function change(path: string, body: unknown) {
     try {
       await api('/admin/' + path, 'POST', body);
       await load();
-      m(en.updated);
+      m('updated');
     } catch (e) {
-      m(String(e));
+      m(errorKey(e));
     }
   }
+  const workName = (id: string) => {
+    const [week, kind] = id.split('-');
+    return [t.week, Number(week), '·', label(kind)].join(' ');
+  };
   const local = (date: string) => {
     if (!date) return '';
-    const t = new Date(date);
-    return new Date(t.getTime() - t.getTimezoneOffset() * 60000)
+    const moment = new Date(date);
+    return new Date(moment.getTime() - moment.getTimezoneOffset() * 60000)
       .toISOString()
       .slice(0, 16);
   };
   return (
     <>
-      <small>{en.studio}</small>
-      <h1>{en.teacher}</h1>
+      <small>{t.studio}</small>
+      <h1>{t.teacher}</h1>
       <nav className="tabs">
         {['submissions', 'students', 'policies', 'allowlist', 'requests'].map(
           (k) => (
@@ -46,21 +51,21 @@ export function Admin() {
           ),
         )}
       </nav>
-      {msg && <p role="status">{msg}</p>}
+      {msg && <p role="status">{label(msg)}</p>}
       {!d ? (
-        <p>{en.load}</p>
+        <p>{t.load}</p>
       ) : (
         <section className="card scroll">
           {area === 'submissions' && (
             <>
               <div className="row">
-                <h2>{en.submissions}</h2>
-                <a href="/api/admin/gradebook">{en.csv}</a>
+                <h2>{t.submissions}</h2>
+                <a href="/api/admin/gradebook">{t.csv}</a>
               </div>
               <table>
                 <thead>
                   <tr>
-                    {[en.student, en.work, en.when, en.score, en.controls].map(
+                    {[t.student, t.work, t.when, t.score, t.controls].map(
                       (x) => (
                         <th key={x}>{x}</th>
                       ),
@@ -74,23 +79,23 @@ export function Admin() {
                         {d.students.find((s: any) => s.id === j.user_id)
                           ?.name ?? j.user_id}
                       </td>
-                      <td>{j.work}</td>
-                      <td>{new Date(j.created).toLocaleString()}</td>
-                      <td>{j.score ?? label(j.status)}</td>
+                      <td>{workName(j.work)}</td>
+                      <td>{new Date(j.created).toLocaleString(locale)}</td>
+                      <td>{j.score?.toLocaleString(locale) ?? label(j.status)}</td>
                       <td>
                         <button
                           onClick={() =>
                             api('/jobs/' + j.id)
                               .then(show)
-                              .catch((e) => m(String(e)))
+                              .catch((e) => m(errorKey(e)))
                           }
                         >
-                          {en.snapshot}
+                          {t.snapshot}
                         </button>{' '}
                         <button
                           onClick={() => void change('regrade/' + j.id, {})}
                         >
-                          {en.rerun}
+                          {t.rerun}
                         </button>
                       </td>
                     </tr>
@@ -99,18 +104,18 @@ export function Admin() {
               </table>
               <div className="tools">
                 <button disabled={!page} onClick={() => pg(page - 1)}>
-                  {en.previous}
+                  {t.previous}
                 </button>
                 <button
                   disabled={d.jobs.length < 50}
                   onClick={() => pg(page + 1)}
                 >
-                  {en.more}
+                  {t.more}
                 </button>
               </div>
               {snap && (
                 <section>
-                  <button onClick={() => show(null)}>{en.close}</button>
+                  <button onClick={() => show(null)}>{t.close}</button>
                   <Output job={snap} />
                   {Object.entries(snap.snapshot).map(([k, v]) => (
                     <div key={k}>
@@ -124,7 +129,7 @@ export function Admin() {
           )}
           {area === 'students' && (
             <>
-              <h2>{en.students}</h2>
+              <h2>{t.students}</h2>
               <label>
                 <span>
                   <input
@@ -134,7 +139,7 @@ export function Admin() {
                       void change('registration', { enabled: e.target.checked })
                     }
                   />{' '}
-                  {en.registration}
+                  {t.registration}
                 </span>
               </label>
               <form
@@ -143,19 +148,19 @@ export function Admin() {
               >
                 <input
                   name="name"
-                  aria-label={en.name}
-                  placeholder={en.name}
+                  aria-label={t.name}
+                  placeholder={t.name}
                   required
                 />
                 <input
                   name="password"
-                  aria-label={en.password}
-                  placeholder={en.passwordHint}
+                  aria-label={t.password}
+                  placeholder={t.passwordHint}
                   type="password"
                   minLength={12}
                   required
                 />
-                <button>{en.addStudent}</button>
+                <button>{t.addStudent}</button>
               </form>
               {d.students.map((s: any) => (
                 <p key={s.id}>
@@ -165,7 +170,7 @@ export function Admin() {
                       void change('students', { id: s.id, active: !s.active })
                     }
                   >
-                    {s.active ? en.disable : en.enable}
+                    {s.active ? t.disable : t.enable}
                   </button>
                 </p>
               ))}
@@ -173,13 +178,15 @@ export function Admin() {
           )}
           {area === 'policies' && (
             <>
-              <h2>{en.policies}</h2>
+              <h2>{t.policies}</h2>
               <label>
-                {en.work}
+                {t.work}
                 <select value={work} onChange={(e) => w(e.target.value)}>
                   {Array.from({ length: 15 }, (_, i) =>
                     ['practice', 'lab'].map((k) => (
-                      <option key={workId(i + 1, k)}>{workId(i + 1, k)}</option>
+                      <option key={workId(i + 1, k)} value={workId(i + 1, k)}>
+                        {workName(workId(i + 1, k))}
+                      </option>
                     )),
                   )}
                 </select>
@@ -198,16 +205,16 @@ export function Admin() {
                 }}
               >
                 <label>
-                  {en.deadline} ({en.localTime})
+                  {t.deadline} ({t.localTime})
                   <input
                     name="deadline"
                     type="datetime-local"
                     defaultValue={local(d.policies[work]?.deadline)}
                   />
                 </label>
-                <small>{en.clearDeadline}</small>
+                <small>{t.clearDeadline}</small>
                 <label>
-                  {en.penalty}
+                  {t.penalty}
                   <input
                     name="penalty"
                     type="number"
@@ -217,30 +224,30 @@ export function Admin() {
                     defaultValue={d.policies[work]?.penalty ?? 0}
                   />
                 </label>
-                <button>{en.save}</button>
+                <button>{t.save}</button>
               </form>
             </>
           )}
           {area === 'allowlist' && (
             <>
-              <h2>{en.allowlist}</h2>
+              <h2>{t.allowlist}</h2>
               <form
                 className="tools"
                 onSubmit={(e) => void change('packages', values(e))}
               >
                 <input
                   name="name"
-                  aria-label={en.exact}
-                  placeholder={en.exact}
+                  aria-label={t.exact}
+                  placeholder={t.exact}
                   required
                 />
                 <input
                   name="version"
-                  aria-label={en.version}
-                  placeholder={en.version}
+                  aria-label={t.version}
+                  placeholder={t.version}
                   required
                 />
-                <button>{en.save}</button>
+                <button>{t.save}</button>
               </form>
               {Object.entries(d.packages).map(([name, version]) => (
                 <p key={name}>
@@ -250,7 +257,7 @@ export function Admin() {
                       void change('packages', { name, version, remove: true })
                     }
                   >
-                    {en.remove}
+                    {t.remove}
                   </button>
                 </p>
               ))}
@@ -258,11 +265,12 @@ export function Admin() {
           )}
           {area === 'requests' && (
             <>
-              <h2>{en.requests}</h2>
-              {!d.requests.length && en.none}
+              <h2>{t.requests}</h2>
+              {!d.requests.length && t.none}
               {d.requests.map((r: any) => (
                 <p key={r.id}>
-                  {r.name}=={r.version} · {label(r.status)}{' '}
+                  {r.name}=={r.version} ·{' '}
+                  {r.status === 'pending' ? t.requestPending : label(r.status)}{' '}
                   {r.status === 'pending' &&
                     [true, false].map((a) => (
                       <button
@@ -271,7 +279,7 @@ export function Admin() {
                           void change('requests/' + r.id, { approve: a })
                         }
                       >
-                        {a ? en.approve : en.reject}
+                        {a ? t.approve : t.reject}
                       </button>
                     ))}
                 </p>

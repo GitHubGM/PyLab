@@ -1,4 +1,4 @@
-name: PyLab verification
+name: KodDapter verification
 on: [push, pull_request]
 jobs:
   stack:

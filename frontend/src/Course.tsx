@@ -1,17 +1,18 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { en, label } from './en';
-import { api, summary, workId, type Week } from './net';
+import { isLocale, languages, localizeContent, useLanguage } from './i18n';
+import { api, errorKey, summary, workId, type Week, type WeekOutline } from './net';
 
-export type Outline = Pick<Week, 'week' | 'title' | 'objectives'>;
+export type Outline = WeekOutline;
 export type Account = { name: string; teacher: boolean; csrf: string };
 
 export function Brand() {
+  const { t } = useLanguage();
   return (
     <a className="brand" href="#course">
       <span className="brand-mark" aria-hidden="true">
         {'{ }'}
       </span>
-      {en.brand}
+      {t.brand}
     </a>
   );
 }
@@ -25,6 +26,7 @@ export function SiteHeader({
   path: string;
   logout: () => void;
 }) {
+  const { t, locale, setLocale } = useLanguage();
   return (
     <header className="site-header">
       <div className="container nav-row">
@@ -34,20 +36,20 @@ export function SiteHeader({
             href="#course"
             aria-current={path === 'course' ? 'page' : undefined}
           >
-            {en.course}
+            {t.course}
           </a>
           <a
             href="#syllabus"
             aria-current={path === 'syllabus' ? 'page' : undefined}
           >
-            {en.syllabus}
+            {t.syllabus}
           </a>
           {user && (
             <a
               href="#progress"
               aria-current={path === 'progress' ? 'page' : undefined}
             >
-              {en.progress}
+              {t.progress}
             </a>
           )}
           {user?.teacher && (
@@ -55,22 +57,38 @@ export function SiteHeader({
               href="#teacher"
               aria-current={path === 'teacher' ? 'page' : undefined}
             >
-              {en.teacher}
+              {t.teacher}
             </a>
           )}
-          <a href="#faq">{en.faq}</a>
+          <a href="#faq">{t.faq}</a>
         </nav>
         <div className="account-links">
+          <select
+            className="language-select"
+            aria-label={t.language}
+            title={t.language}
+            value={locale}
+            onChange={(event) => {
+              const value = event.currentTarget.value;
+              if (isLocale(value)) setLocale(value);
+            }}
+          >
+            {Object.entries(languages).map(([code, name]) => (
+              <option key={code} value={code} lang={code}>
+                {name}
+              </option>
+            ))}
+          </select>
           {user ? (
             <>
               <span className="avatar" title={user.name}>
                 {user.name[0].toUpperCase()}
               </span>
-              <button onClick={logout}>{en.logout}</button>
+              <button onClick={logout}>{t.logout}</button>
             </>
           ) : (
             <a className="btn" href="#signin">
-              {en.login}
+              {t.login}
             </a>
           )}
         </div>
@@ -88,6 +106,7 @@ function AccessForm({
   allowed: boolean;
   done: (user: Account) => void;
 }) {
+  const { t, label } = useLanguage();
   const [error, setError] = useState(''),
     [busy, setBusy] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -100,20 +119,20 @@ function AccessForm({
         await api('/auth/' + (register ? 'register' : 'login'), 'POST', data),
       );
     } catch (e) {
-      setError(String(e));
+      setError(errorKey(e));
     } finally {
       setBusy(false);
     }
   }
   return (
     <form onSubmit={submit} className="access-form">
-      <h2>{register ? en.register : en.login}</h2>
+      <h2>{register ? t.register : t.login}</h2>
       <label>
-        {en.name}
+        {t.name}
         <input name="name" autoComplete="username" required />
       </label>
       <label>
-        {en.password}
+        {t.password}
         <input
           name="password"
           type="password"
@@ -121,16 +140,16 @@ function AccessForm({
           required
         />
       </label>
-      {register && <p className="hint">{en.authHint}</p>}
+      {register && <p className="hint">{t.authHint}</p>}
       <button className="primary" disabled={busy}>
-        {register ? en.register : en.login}
+        {register ? t.register : t.login}
       </button>
       {allowed && (
         <a href={register ? '#signin' : '#register'}>
-          {register ? en.login : en.register}
+          {register ? t.login : t.register}
         </a>
       )}
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{label(error)}</p>}
     </form>
   );
 }
@@ -155,22 +174,30 @@ function Syllabus({
   outline: Outline[];
   records?: Week[];
 }) {
+  const { t, label, locale } = useLanguage();
   return (
     <section id="syllabus" className="section container">
-      <h2>{en.syllabus}</h2>
-      <p className="section-note">{en.syllabusNote}</p>
+      <h2>{t.syllabus}</h2>
+      <p className="section-note">
+        {t.syllabusNote}
+      </p>
       <div className="syllabus-columns">
         <div className="week-list">
           {outline.map((w, i) => {
             const result = records?.find((r) => r.week === w.week);
+            const { lang, value: description } = localizeContent(
+              locale, { title: w.title, objectives: w.objectives }, w.translations,
+            );
             return (
               <details className="week-panel" key={w.week} open={i === 0}>
                 <summary>
                   <span>
                     <strong>
-                      {en.week} {w.week} · {w.title}
+                      {t.week} {w.week} · <span lang={lang}>{description.title}</span>
                     </strong>
-                    <span className="week-note">{w.objectives[0]}</span>
+                    <span className="week-note" lang={lang}>
+                      {description.objectives[0]}
+                    </span>
                   </span>
                 </summary>
                 <div className="week-works">
@@ -182,13 +209,13 @@ function Syllabus({
                     const status =
                       kind === 'lecture'
                         ? result?.read
-                          ? en.complete
-                          : en.lesson
+                          ? t.complete
+                          : t.lesson
                         : result?.[kind] != null
-                          ? result[kind] + '/' + (kind === 'lab' ? 20 : 10)
-                          : (kind === 'lab' ? 20 : 10) +
-                            ' ' +
-                            en.points.toLowerCase();
+                          ? result[kind].toLocaleString(locale) +
+                            '/' +
+                            (kind === 'lab' ? 20 : 10)
+                          : t.points + ' · ' + (kind === 'lab' ? 20 : 10);
                     return (
                       <a key={kind} href={'#' + target}>
                         <span className="work-type" aria-hidden="true">
@@ -209,13 +236,13 @@ function Syllabus({
           })}
         </div>
         <aside className="includes">
-          <h3>{en.assessment}</h3>
+          <h3>{t.assessment}</h3>
           <ul className="checklist">
-            {[en.practiceWeight, en.labWeight, en.progressCount].map((s) => (
+            {[t.practiceWeight, t.labWeight, t.progressCount].map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ul>
-          <p className="hint">{en.bestGrade}</p>
+          <p className="hint">{t.bestGrade}</p>
         </aside>
       </div>
     </section>
@@ -223,16 +250,17 @@ function Syllabus({
 }
 
 function Questions() {
+  const { t } = useLanguage();
   return (
     <section className="faq section container" id="faq">
-      <h2>{en.faqTitle}</h2>
+      <h2>{t.faqTitle}</h2>
       <div>
         {[
-          [en.faqExperience, en.faqExperienceAnswer],
-          [en.faqInstall, en.faqInstallAnswer],
-          [en.faqGrade, en.faqGradeAnswer],
+          [t.faqExperience, t.faqExperienceAnswer],
+          [t.faqInstall, t.faqInstallAnswer],
+          [t.faqGrade, t.faqGradeAnswer],
         ].map(([q, a], i) => (
-          <details key={q} open={i === 0}>
+          <details key={i} open={i === 0}>
             <summary>{q}</summary>
             <p>{a}</p>
           </details>
@@ -257,6 +285,7 @@ export function CoursePage({
   allowed: boolean;
   done: (u: Account) => void;
 }) {
+  const { t } = useLanguage();
   const next = records.find(
     (w) => !w.read || w.practice === null || w.lab === null,
   );
@@ -272,32 +301,32 @@ export function CoursePage({
         <div className="container intro-grid">
           <section className="hero-copy">
             <div className="breadcrumbs">
-              <a href="#course">{en.courses}</a>
+              <a href="#course">{t.courses}</a>
               <span>›</span>
-              {en.programming}
+              {t.programming}
             </div>
             <h1>
-              {en.courseTitle}
+              {t.courseTitle}
               <br />
-              <span>{en.courseSubtitle}</span>
+              <span>{t.courseSubtitle}</span>
             </h1>
-            <p className="description">{en.courseDescription}</p>
+            <p className="description">{t.courseDescription}</p>
             <div className="facts">
               <span>
                 <i>✓</i>
-                {en.beginner}
+                {t.beginner}
               </span>
               <span>
                 <i>◷</i>
-                {en.length}
+                {t.length}
               </span>
               <span>
                 <i>▤</i>
-                {en.gradedWorks}
+                {t.gradedWorks}
               </span>
             </div>
             <a className="btn" href="#syllabus">
-              {en.viewSyllabus}
+              {t.viewSyllabus}
               <span aria-hidden="true">↓</span>
             </a>
           </section>
@@ -305,7 +334,7 @@ export function CoursePage({
             <img
               className="study-photo"
               src="/images/python-study.webp"
-              alt={en.photoAlt}
+              alt={t.photoAlt}
               width="1080"
               height="720"
             />
@@ -319,26 +348,26 @@ export function CoursePage({
                 />
               ) : (
                 <>
-                  <h2>{en.sessionCard}</h2>
+                  <h2>{t.sessionCard}</h2>
                   {user && next && (
                     <p className="hint">
-                      {en.nextWeek} · {en.week} {next.week}
+                      {t.nextWeek} · {t.week} {next.week}
                     </p>
                   )}
                   <div className="card-actions">
                     {user ? (
                       <>
                         <a className="btn primary" href={'#' + dest}>
-                          {next ? en.next : en.reviewCourse}
+                          {next ? t.next : t.reviewCourse}
                         </a>
                         <a className="btn" href="#progress">
-                          {en.viewProgress}
+                          {t.viewProgress}
                         </a>
                       </>
                     ) : (
                       <>
                         <a className="btn primary" href="#signin">
-                          {en.login}
+                          {t.login}
                         </a>
                         {allowed && (
                           <button
@@ -346,16 +375,16 @@ export function CoursePage({
                               location.hash = 'register';
                             }}
                           >
-                            {en.register}
+                            {t.register}
                           </button>
                         )}
                       </>
                     )}
                   </div>
                   <div className="card-list">
-                    <h3>{en.courseIncludes}</h3>
+                    <h3>{t.courseIncludes}</h3>
                     <ul className="checklist">
-                      {[en.lectureCount, en.practiceCount, en.labCount].map(
+                      {[t.lectureCount, t.practiceCount, t.labCount].map(
                         (item) => (
                           <li key={item}>{item}</li>
                         ),
@@ -367,15 +396,15 @@ export function CoursePage({
             </div>
           </aside>
           <section className="overview">
-            <h2>{en.course}</h2>
+            <h2>{t.course}</h2>
             <div className="overview-columns">
               <Checklist
-                title={en.outcomesTitle}
-                items={[en.outcomeBasics, en.outcomeTesting, en.outcomeData]}
+                title={t.outcomesTitle}
+                items={[t.outcomeBasics, t.outcomeTesting, t.outcomeData]}
               />
               <Checklist
-                title={en.formatTitle}
-                items={[en.formatLessons, en.formatWork, en.formatFeedback]}
+                title={t.formatTitle}
+                items={[t.formatLessons, t.formatWork, t.formatFeedback]}
               />
             </div>
           </section>
@@ -388,20 +417,24 @@ export function CoursePage({
 }
 
 export function Progress({ records }: { records: Week[] }) {
+  const { t, locale } = useLanguage();
   const s = summary(records);
   return (
     <main>
       <section className="inner-hero">
         <div className="container">
-          <h1>{en.progress}</h1>
-          <p>{en.progressIntro}</p>
+          <h1>{t.progress}</h1>
+          <p>{t.progressIntro}</p>
         </div>
       </section>
       <div className="container stats">
         {[
-          [en.lectures, s.read + '/15'],
-          [en.assignmentCount, s.submitted + '/30'],
-          [en.total, Number(s.score.toFixed(2)) + '/450'],
+          [t.lectures, s.read + '/15'],
+          [t.assignmentCount, s.submitted + '/30'],
+          [
+            t.total,
+            s.score.toLocaleString(locale, { maximumFractionDigits: 2 }) + '/450',
+          ],
         ].map(([k, v]) => (
           <div className="card" key={k}>
             <small>{k}</small>
@@ -415,12 +448,13 @@ export function Progress({ records }: { records: Week[] }) {
 }
 
 export function Interior({ children }: { children: ReactNode }) {
+  const { t } = useLanguage();
   return (
     <main className="container interior">
       <div className="breadcrumbs">
-        <a href="#course">{en.course}</a>
+        <a href="#course">{t.course}</a>
         <span>›</span>
-        {en.menu}
+        {t.menu}
       </div>
       {children}
     </main>

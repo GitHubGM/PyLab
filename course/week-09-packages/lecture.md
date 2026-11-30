@@ -1,6 +1,6 @@
 # Modules, packages and isolated environments
 
-A report works on one student's computer and fails on another because the computers resolve the same import differently. A module provides names, a package organizes related modules, and an installed distribution supplies files to an environment. Those ideas are related but distinct. In PyLab each assignment retains its own installed packages. Installing a library for a practice exercise does not make it available in the lab. The Libraries panel records exact versions and the grader uses the environment saved with the submission.
+A report works on one student's computer and fails on another because the computers resolve the same import differently. A module provides names, a package organizes related modules, and an installed distribution supplies files to an environment. Those ideas are related but distinct. In KodDapter each assignment retains its own installed packages. Installing a library for a practice exercise does not make it available in the lab. The Libraries panel records exact versions and the grader uses the environment saved with the submission.
 
 ## Learning objectives
 

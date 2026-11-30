@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
-import { api, watchJob } from './net';
-import { en, label } from './en';
+import { api, errorKey, watchJob } from './net';
+import { useLanguage } from './i18n';
 import { Output } from './Output';
 export function Libraries({ id }: { id: string }) {
+  const { t, label } = useLanguage();
   const [name, n] = useState(''),
     [version, v] = useState(''),
     [pins, p] = useState<Record<string, string>>({}),
     [resolved, resolve] = useState<Record<string, string>>({}),
     [needed, need] = useState<string[]>([]),
     [job, j] = useState<any>(),
-    [msg, m] = useState(''),
+    [msg, m] = useState<{ key: keyof typeof t; version?: string }>(),
     [busy, b] = useState(false);
   const refresh = () =>
     api('/work/' + id).then((d) => {
@@ -18,20 +19,20 @@ export function Libraries({ id }: { id: string }) {
       need(d.required_packages);
     });
   useEffect(() => {
-    void refresh().catch((e) => m(String(e)));
+    void refresh().catch((e) => m({ key: errorKey(e) }));
   }, [id]);
   async function act(action: string, pkg = name) {
     b(true);
-    m('');
+    m(undefined);
     try {
       if (action === 'search') {
         const r = await api('/packages?name=' + encodeURIComponent(pkg));
-        m(r[pkg] ? en.available + ' ' + r[pkg] : en.notFound);
+        m(r[pkg] ? { key: 'available', version: r[pkg] } : { key: 'notFound' });
         return;
       }
       if (action === 'request') {
         await api('/requests', 'POST', { name: pkg, version });
-        m(en.requestSaved);
+        m({ key: 'requestSaved' });
         return;
       }
       await watchJob(
@@ -44,26 +45,26 @@ export function Libraries({ id }: { id: string }) {
       );
       await refresh();
     } catch (e) {
-      m(String(e));
+      m({ key: errorKey(e) });
     } finally {
       b(false);
     }
   }
   return (
     <section className="card">
-      <h2>{en.libraries}</h2>
+      <h2>{t.libraries}</h2>
       {needed.length > 0 && (
         <p>
-          {en.required} · {needed.join(', ')}
+          {t.required} · {needed.join(', ')}
         </p>
       )}
       <div className="tools">
         <label>
-          {en.exact}
+          {t.exact}
           <input value={name} onChange={(e) => n(e.target.value)} />
         </label>
         <label>
-          {en.version}
+          {t.version}
           <input value={version} onChange={(e) => v(e.target.value)} />
         </label>
         {['search', 'install', 'request'].map((a) => (
@@ -72,20 +73,24 @@ export function Libraries({ id }: { id: string }) {
           </button>
         ))}
       </div>
-      {msg && <p role="status">{msg}</p>}
-      <h3>{en.installed}</h3>
+      {msg && (
+        <p role="status">
+          {label(msg.key)} {msg.version}
+        </p>
+      )}
+      <h3>{t.installed}</h3>
       {Object.entries(resolved).map(([k, val]) => (
         <p key={k}>
           {k}=={val}{' '}
           {k in pins && (
             <button disabled={busy} onClick={() => void act('uninstall', k)}>
-              {en.uninstall}
+              {t.uninstall}
             </button>
           )}
         </p>
       ))}
-      {!Object.keys(resolved).length && <p>{en.none}</p>}
-      <a href={'/api/work/' + id + '/requirements'}>{en.requirements}</a>
+      {!Object.keys(resolved).length && <p>{t.none}</p>}
+      <a href={'/api/work/' + id + '/requirements'}>{t.requirements}</a>
       {job && <Output job={job} />}
     </section>
   );

@@ -10,10 +10,12 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from . import auth
 from .auth import current, database, fail, teacher
-from .catalog import assignment, starter, weeks
+from .catalog import (
+    assignment, outline, result_labels, starter, translated_material, weeks,
+)
 from .models import Draft, Job, Policy, Read, Setting, User, now
 
-app = FastAPI(docs_url=None, redoc_url=None)
+app = FastAPI(title="KodDapter", docs_url=None, redoc_url=None)
 
 
 @lru_cache
@@ -60,13 +62,10 @@ def enabled(db):
 
 
 @app.get("/api/settings")
-def settings(db=Depends(database)):
+def settings(db=Depends(database), translations: bool = False):
     return {
         "registration": enabled(db),
-        "syllabus": [
-            {"week": n, "title": meta["title"], "objectives": meta["objectives"]}
-            for n, (_, meta) in weeks().items()
-        ],
+        "syllabus": [outline(n, translations) for n in weeks()],
     }
 
 
@@ -148,13 +147,13 @@ def best_scores(db, uid):
 
 
 @app.get("/api/course")
-def course(user=Depends(current), db=Depends(database)):
+def course(user=Depends(current), db=Depends(database), translations: bool = False):
     read = set(db.scalars(select(Read.week).where(Read.user_id == user.id)))
     best = best_scores(db, user.id)
     return [
         dict(
             meta,
-            week=n,
+            **outline(n, translations),
             read=n in read,
             practice=best.get(f"{n:02}-practice"),
             lab=best.get(f"{n:02}-lab"),
@@ -164,10 +163,13 @@ def course(user=Depends(current), db=Depends(database)):
 
 
 @app.get("/api/lecture/{week}")
-def lecture(week: int, user=Depends(current)):
+def lecture(week: int, user=Depends(current), translations: bool = False):
     if week not in weeks():
         fail(404, "unknown_work")
-    return {"text": (weeks()[week][0] / "lecture.md").read_text(encoding="utf8")}
+    lesson = {"text": (weeks()[week][0] / "lecture.md").read_text(encoding="utf8")}
+    if translations:
+        lesson["translations"] = translated_material(week, "lecture.md")
+    return lesson
 
 
 @app.post("/api/lecture/{week}/read")
@@ -181,11 +183,13 @@ def mark(week: int, user=Depends(current), db=Depends(database)):
 
 
 @app.get("/api/work/{work}")
-def workspace(work: str, user=Depends(current), db=Depends(database)):
+def workspace(
+    work: str, user=Depends(current), db=Depends(database), translations: bool = False
+):
     row = draft(db, user, work)
     policy = db.get(Policy, work)
     db.commit()
-    return {
+    data = {
         "files": row.files,
         "revision": row.revision,
         "packages": row.packages,
@@ -195,6 +199,9 @@ def workspace(work: str, user=Depends(current), db=Depends(database)):
         "penalty": policy.penalty if policy else 0,
         "task": (assignment(work) / "task.md").read_text(encoding="utf8"),
     }
+    if translations:
+        data["translations"] = translated_material(int(work[:2]), work[3:] + ".md")
+    return data
 
 
 def checked_files(files):
@@ -250,6 +257,9 @@ def admit(db, user):
 
 
 def describe(job):
+    result = job.result
+    if result and result.get("tests"):
+        result = dict(result, test_labels=result_labels(job.work, result["tests"]))
     return {
         "id": job.id,
         "work": job.work,
@@ -258,7 +268,7 @@ def describe(job):
         "status": job.status,
         "created": job.created,
         "score": job.score,
-        "result": job.result,
+        "result": result,
     }
 
 
