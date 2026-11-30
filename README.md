@@ -6,6 +6,8 @@ A self-hosted, English-language Python course with a browser editor, independent
 
 Use Docker Engine with **Linux containers**, Compose v2 and access to Docker Hub, PyPI and npm for the initial build. GNU Make is convenient. The commands below also show the underlying Compose operations. Run them in the project directory.
 
+On Ubuntu Server, install Docker Engine and the Compose plugin from [Docker’s apt repository](https://docs.docker.com/engine/install/ubuntu/#install-using-the-apt-repository). PyLab requires `no-new-privileges` for student containers. Canonical documents a [Docker Snap limitation](https://github.com/canonical/docker-snap#usage) with that setting. On affected hosts the sandbox image can print its Python version at startup, while student runs fail with `exec /usr/local/bin/python: operation not permitted`. The confirming kernel audit entry contains `operation="exec"`, `info="no new privs"`, `profile="snap.docker.dockerd"`, and `target="docker-default"`.
+
 ```sh
 cp .env.example .env
 # Edit .env and replace all four example secrets.
@@ -66,3 +68,11 @@ Check service state with `docker compose ps -a` and inspect `docker compose logs
 For a consistent backup, stop new submissions and drain queued work, then stop api, dispatcher and worker. Use `docker compose exec -T db pg_dump -U pylab -Fc pylab > pylab.dump` in a shell supporting binary-safe redirection. Back up every volume listed by `docker volume ls --filter label=pylab.environment=1` using the host's volume snapshot facility, preserving its exact name. Save the deployment version and protect .env separately. Restart the stopped services after the backup.
 
 Restore into an isolated deployment using the matching release. Start only the database service against an empty data volume before restoring the dump. Restore the environment volumes under their original names, restore the dump with `docker compose exec -T db pg_restore -U pylab -d pylab < pylab.dump`, run migrations and start the services. Verify one historical submission, its environment and the exported gradebook before switching traffic. Redis is a delivery mechanism. With a drained queue, PostgreSQL and the package volumes contain the durable student records.
+
+After changing Docker installations, verify the runner using its normal container restrictions from the project directory:
+
+```sh
+docker compose exec -T runner python -c 'from engine import run; print(run({"payload":{"files":{"main.py":"print(2 + 2)"}}}))'
+```
+
+Expect `status` to be `ok`, `out` to contain `4\n`, and `err` to be empty. Run the same example from a student workspace to verify the queue and browser path.
