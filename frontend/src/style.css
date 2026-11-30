@@ -562,6 +562,9 @@ small {
 .lecture {
   margin-block: 18px;
 }
+.lecture-example > section {
+  margin-block-start: 0.6rem;
+}
 pre {
   background: #f6f5fa;
   border-radius: 8px;

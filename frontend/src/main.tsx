@@ -18,6 +18,46 @@ import { Output } from './Output';
 import { Workspace } from './Workspace';
 import { Admin } from './Admin';
 import './style.css';
+
+function LectureExample({
+  week, code, stdin, busy, setBusy,
+}: {
+  week: number;
+  code: string;
+  stdin: string;
+  busy: boolean;
+  setBusy: (value: boolean) => void;
+}) {
+  const { t, label } = useLanguage();
+  const [job, setJob] = useState<any>();
+  const [error, setError] = useState('');
+
+  async function run() {
+    setBusy(true);
+    setJob(undefined);
+    setError('');
+    try {
+      const queued = await api('/work/' + workId(week, 'practice') + '/jobs', 'POST', {
+        action: 'example',
+        stdin,
+        files: { 'main.py': code },
+      });
+      await watchJob(queued, setJob);
+    } catch (e) {
+      setError(errorKey(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="lecture-example">
+      <button disabled={busy} onClick={run}>{t.runExample}</button>
+      {error ? <p role="alert">{label(error)}</p> : job && <Output job={job} />}
+    </div>
+  );
+}
+
 function Lecture({
   week,
   read,
@@ -33,7 +73,6 @@ function Lecture({
     translations?: ContentTranslations<string>;
   }>({ text: '' });
   const [input, stdin] = useState(''),
-    [job, out] = useState<any>(),
     [busy, spin] = useState(false),
     [error, err] = useState('');
   useEffect(() => {
@@ -59,35 +98,17 @@ function Lecture({
           <React.Fragment key={i}>
             <div lang={lang}><Markdown rehypePlugins={[highlight]}>{s}</Markdown></div>
             {s.startsWith('```python') && (
-              <button
-                disabled={busy}
-                onClick={async () => {
-                  spin(true);
-                  try {
-                    const j = await api(
-                      '/work/' + workId(week, 'practice') + '/jobs',
-                      'POST',
-                      {
-                        action: 'example',
-                        stdin: input,
-                        files: { 'main.py': s.slice(s.indexOf('\n') + 1, -4) },
-                      },
-                    );
-                    await watchJob(j, out);
-                  } catch (e) {
-                    err(errorKey(e));
-                  } finally {
-                    spin(false);
-                  }
-                }}
-              >
-                {t.runExample}
-              </button>
+              <LectureExample
+                week={week}
+                code={s.slice(s.indexOf('\n') + 1, -4)}
+                stdin={input}
+                busy={busy}
+                setBusy={spin}
+              />
             )}
           </React.Fragment>
         ))}
       </article>
-      {job && <Output job={job} />}
       <button
         className="primary"
         disabled={read}
